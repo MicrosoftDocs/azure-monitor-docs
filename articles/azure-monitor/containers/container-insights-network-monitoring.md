@@ -58,7 +58,7 @@ See the *[Set up Container Network Logs with Advanced Container Networking Servi
 | workspaceResourceId                     | Azure Resource ID of the Azure Log Analytics Workspace                                                                 |
 | workspaceRegion                         | Azure Region of the Azure Log Analytics Workspace                                                                      |
 | enableContainerLogV2                    | Flag to indicate whether to use ContainerLogV2 or not.                                                                 |
-| enableRetinaNetworkFlowLogs             | Flag to indicate whether to enable Container Network Logs or not. This MUST be true. Sets `containerNetworkLogs` to `Enabled` in the cluster's `azureMonitorProfile.containerInsights`. |
+| enableRetinaNetworkFlowLogs             | Flag to indicate whether to enable Container Network Logs or not. This value must be true. Sets `containerNetworkLogs` to `Enabled` in the cluster's `azureMonitorProfile.containerInsights`. |
 | disablePrometheusMetricsScraping        | Flag to indicate whether to disable Prometheus metrics scraping by the Container insights agent. Default is false.     |
 | enableSyslog                            | Flag to indicate to enable Syslog collection or not.                                                                   |
 | syslogLevels                            | Log levels for Syslog collection                                                                                       |
@@ -104,7 +104,7 @@ These are available in the [Bicep onboarding folder](https://github.com/microsof
 | workspaceResourceId                     | Azure Resource ID of the Azure Log Analytics Workspace                                                                 |
 | workspaceRegion                         | Azure Region of the Azure Log Analytics Workspace                                                                      |
 | enableContainerLogV2                    | Flag to indicate whether to use ContainerLogV2 or not.                                                                 |
-| enableRetinaNetworkFlowLogs             | Flag to indicate whether to enable Container Network Logs or not. This MUST be true. Sets `containerNetworkLogs` to `Enabled` in the cluster's `azureMonitorProfile.containerInsights`. |
+| enableRetinaNetworkFlowLogs             | Flag to indicate whether to enable Container Network Logs or not. This value must be true. Sets `containerNetworkLogs` to `Enabled` in the cluster's `azureMonitorProfile.containerInsights`. |
 | disablePrometheusMetricsScraping        | Flag to indicate whether to disable Prometheus metrics scraping by the Container insights agent. Default is false.     |
 | resourceTagValues                       | Azure Resource Tags to use on AKS, Azure Monitor Data Collection Rule, and Azure Monitor Data collection endpoint etc. |
 | dataCollectionInterval                  | Data collection interval for applicable inventory and perf data collection. Default is 1m                              |
@@ -114,7 +114,7 @@ These are available in the [Bicep onboarding folder](https://github.com/microsof
 | useAzureMonitorPrivateLinkScope         | Flag to indicate whether to configure Azure Monitor Private Link Scope or not.                                         |
 | azureMonitorPrivateLinkScopeResourceId  |  Azure Resource ID of the Azure Monitor Private Link Scope.                                                            |
 
-To also collect Syslog, use the [Bicep Syslog template](https://github.com/microsoft/Docker-Provider/tree/ci_prod/scripts/onboarding/aks/onboarding-msi-bicep-syslog) instead. It adds the `syslogLevels`, `syslogFacilities`, and `syslogPort` parameters.
+To also collect Syslog data, use the [Bicep Syslog template](https://github.com/microsoft/Docker-Provider/tree/ci_prod/scripts/onboarding/aks/onboarding-msi-bicep-syslog) instead. This template adds the `syslogLevels`, `syslogFacilities`, and `syslogPort` parameters.
 
 3. Deploy the Bicep template:
 
