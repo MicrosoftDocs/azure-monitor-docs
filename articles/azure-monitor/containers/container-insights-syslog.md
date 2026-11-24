@@ -13,7 +13,7 @@ Log collection for your Kubernetes cluster in Azure Monitor includes the option 
 ## Prerequisites 
 
 - Syslog collection needs to be enabled in the [logging profile for your cluster](./kubernetes-monitoring-enable.md).
-- The syslog port should be available on the host node. The default port is 28330. To use a different port, set `syslogPort` in the ARM or Bicep Syslog template, or `syslog_port` in the Terraform Syslog module. See [Enable monitoring for Kubernetes clusters](./kubernetes-monitoring-enable.md).
+- Make the syslog port available on the host node. The default port is 28330. To use a different port, set `syslogPort` in the ARM or Bicep syslog template, or `syslog_port` in the Terraform syslog module. See [Enable monitoring for Kubernetes clusters](./kubernetes-monitoring-enable.md).
 - Ensure hostPort functionality is enabled in the cluster. For example, Cilium Enterprise does not have hostPort functionality enabled by default and prevents the syslog feature from working.
 - Target cluster should be an [Azure Kubernetes Service (AKS)](/azure/aks/intro-kubernetes) cluster. Arc and other cluster types are not supported.
 
