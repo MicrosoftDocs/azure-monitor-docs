@@ -475,7 +475,7 @@ The templates enable Container insights through the cluster's `azureMonitorProfi
    - Template file: [https://aka.ms/aks-enable-monitoring-msi-onboarding-template-file](https://aka.ms/aks-enable-monitoring-msi-onboarding-template-file)
    - Parameter file: [https://aka.ms/aks-enable-monitoring-msi-onboarding-template-parameter-file](https://aka.ms/aks-enable-monitoring-msi-onboarding-template-parameter-file)
 
-1. Edit the following values in the parameter file. The ARM and Bicep templates share most parameters. Parameters that only some templates support are noted in the table. Retrieve the resource ID of the resources from the **JSON View** of their **Overview** page.
+1. Edit the following values in the parameter file. The ARM and Bicep templates share most parameters. The table notes parameters that only some templates support. Retrieve the resource ID of the resources from the **JSON View** of their **Overview** page.
 
     | Parameter | Description |
     | --------- | ----------- |
@@ -522,7 +522,7 @@ The Terraform templates manage the AKS cluster with the [AzAPI provider](/azure/
     | `workspace_resource_id` | Use the resource ID of your Log Analytics workspace. |
     | `workspace_region` | Use the location of your Log Analytics workspace. |
     | `resource_tag_values` | Match the existing tag values specified for the existing Container insights extension data collection rule (DCR) of the cluster and the name of the DCR. The name matches `MSCI-<clusterName>-<clusterRegion>` and this resource is created in the same resource group as the AKS clusters. For first time onboarding, you can set the arbitrary tag values. |
-    | `enableContainerLogV2` | Set this parameter value to be true to use the default recommended ContainerLogV2. |
+    | `enableContainerLogV2` | Set this parameter value to true to use the default recommended ContainerLogV2. |
     | `disable_prometheus_metrics_scraping` | Set to `true` to turn off Prometheus metrics scraping by the Container insights agent. This setting doesn't affect Azure Monitor managed service for Prometheus. Default: `false`. |
     | `syslog_port` | Syslog template only. Host port on each node that the Container insights agent uses to receive Syslog messages. Valid values are 1 - 65535. Default: `28330`. |
     | Cost optimization parameters | Refer to [Data collection parameters](container-insights-cost-config.md#data-collection-parameters) |
@@ -541,7 +541,7 @@ Earlier versions of the templates managed the cluster with the AzureRM `azurerm_
 1. Back up your Terraform state file securely.
 1. Download the current templates and carry over your cluster settings and variable values.
 1. Make sure you use Terraform 1.8 or later, then run `terraform init -upgrade` to install AzAPI provider 2.12 or later.
-1. Run `terraform plan -out main.tfplan`. Confirm that the plan reports that `azurerm_kubernetes_cluster.k8s` has moved to `azapi_resource.k8s` and updates the cluster in place.
+1. Run `terraform plan -out main.tfplan`. Confirm that the plan reports that `azurerm_kubernetes_cluster.k8s` moved to `azapi_resource.k8s` and updates the cluster in place.
 
     > [!CAUTION]
     > Don't apply a plan that destroys or replaces the cluster. If the plan shows `must be replaced` or `destroy` for the cluster, adjust `body.properties` of `azapi_resource.k8s` to match your cluster and run the plan again.
@@ -949,7 +949,7 @@ Use the `aks show` command to find out whether the solution is enabled, the Log 
 az aks show --resource-group <resourceGroupofAKSCluster> --name <nameofAksCluster>
 ```
 
-The command returns JSON-formatted information about the solution. If you enabled Container insights with the Bicep/ARM, Terraform, or Azure Policy templates, the `azureMonitorProfile` section includes `containerInsights` as in the following example:
+The command returns JSON-formatted information about the solution. If you enabled Container insights by using the Bicep/ARM, Terraform, or Azure Policy templates, the `azureMonitorProfile` section includes `containerInsights` as in the following example:
 
 ```output
 "azureMonitorProfile": {
