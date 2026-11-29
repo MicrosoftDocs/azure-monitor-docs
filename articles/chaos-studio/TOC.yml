@@ -184,10 +184,6 @@
           href: chaos-studio-limitations.md
         - name: Service limits for Experiments (classic)
           href: chaos-studio-service-limits.md
-        - name: Python SDK (classic)
-          href: /python/api/azure-mgmt-chaos/
-        - name: JavaScript SDK (classic)
-          href: https://www.npmjs.com/package/@azure/arm-chaos/
 - name: Azure Chaos Studio shared reference
   items:
     - name: Fault support matrix
@@ -200,6 +196,14 @@
       href: /rest/api/chaosstudio/
     - name: .NET SDK
       href: /dotnet/api/overview/azure/resourcemanager.chaos-readme?view=azure-dotnet-preview&preserve-view=true
+    - name: Python SDK
+      href: /python/api/overview/azure/mgmt-chaos-readme
+    - name: JavaScript SDK
+      href: /javascript/api/overview/azure/arm-chaos-readme
+    - name: Java SDK
+      href: /java/api/overview/azure/resourcemanager-chaos-readme
+    - name: Go SDK
+      href: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/chaos/armchaos/v2
 - name: Azure Chaos Studio resources
   items:
     - name: Service updates

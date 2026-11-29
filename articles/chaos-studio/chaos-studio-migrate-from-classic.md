@@ -3,7 +3,7 @@ title: Move from Experiments (classic) to Chaos Studio Workspaces
 description: Learn how to move Azure Chaos Studio Experiments (classic) to Chaos Studio Workspaces, map experiments to Scenarios, and clean up classic resources.
 author: nikhilkaul-msft
 ms.topic: how-to
-ms.date: 11/19/2026
+ms.date: 11/29/2026
 ai-usage: ai-assisted
 ---
 
@@ -71,11 +71,11 @@ Some classic capabilities aren't available in Workspaces. If an experiment needs
 |---|---|
 | Faults outside the supported Scenario catalog | The full classic fault library isn't available. Check the [Scenario templates and their Actions](chaos-studio-scenarios.md#supported-scenario-templates) and the [Actions available for custom Scenarios](chaos-studio-scenarios.md#actions-available-for-custom-scenarios) before moving a test. |
 | AKS Chaos Mesh faults and other in-cluster pod faults | Pod delete, pod CPU hog, pod memory hog, pod network latency, and pod network loss are available in public preview through the [Chaos Studio extension for AKS](chaos-studio-aks-extension-overview.md). For other faults, use [AKS Chaos Mesh faults with Experiments (classic)](chaos-studio-tutorial-aks-portal.md). |
-| Agent-based faults other than CPU and physical memory pressure, and agent faults on virtual machine scale sets, Arm-based VM sizes, or VMs without public outbound connectivity | Not available. Review [Workspaces agent-based Scenario requirements](chaos-studio-scenarios.md#agent-based-scenario-requirements). If you keep an agent-based test in classic, check the classic [agent OS support](chaos-agent-os-support.md) and [private networking requirements](chaos-studio-private-networking.md). |
+| Agent-based faults other than CPU and physical memory pressure, and agent faults on Arm-based VM sizes or VMs without public outbound connectivity | Not available. Review [Workspaces agent-based Scenario requirements](chaos-studio-scenarios.md#agent-based-scenario-requirements). If you keep an agent-based test in classic, check the classic [agent OS support](chaos-agent-os-support.md) and [private networking requirements](chaos-studio-private-networking.md). |
 | Dynamic targeting | Not available. Use [dynamic targeting with Experiments (classic)](chaos-studio-tutorial-dynamic-target-portal.md). |
 | Scheduled runs | Not available. Use [scheduled experiments with Experiments (classic)](tutorial-schedule.md). |
 | Customer-managed keys | Not available. Use [customer-managed keys with Experiments (classic)](chaos-studio-configure-customer-managed-keys.md). |
-| PowerShell, Python SDK, and JavaScript SDK | Not available. Use the Azure portal, `az chaos` CLI, Bicep, ARM templates, the REST API, or the .NET SDK. |
+| PowerShell | Not available. Use the Azure portal, `az chaos` CLI, Bicep, ARM templates, the REST API, or an Azure SDK. For the SDK versions that support Workspaces, see [Automation and SDK coverage](chaos-studio-workspaces-limitations.md#limitations). |
 
 Service-direct Scenarios work with privately networked target resources; the public outbound connectivity requirement applies to agent-based Scenarios. Also check each Scenario's requirements, such as Windows-only support for Cache Stampede with Process Crash. For the current list of limitations, see [Chaos Studio Workspaces limitations](chaos-studio-workspaces-limitations.md). To request a capability, [open an issue on GitHub](https://github.com/microsoft/chaos-studio/issues).
 
