@@ -4,8 +4,8 @@ description: Access, filter, and interpret Code Optimizations results in Azure M
 ms.topic: how-to
 ms.service: azure-monitor
 ms.subservice: optimization-insights
-author: austinmccollum
-ms.author: austinmc
+author: corrinnems
+ms.author: comartin
 ms.date: 03/16/2026
 ms.reviewer: hannahhunter
 #customer intent: As an application developer, I need to see the results provided by Code Optimizations in order to continuously improve my apps.

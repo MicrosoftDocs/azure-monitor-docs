@@ -2,8 +2,8 @@
 title: Migrate from System Center Operations Manager to Azure Monitor Data Collection Rules
 description: This article explains how to migrate from System Center Operations Manager to Azure Monitor Data Collection Rules.
 ms.topic: how-to
-author: austinmccollum
-ms.author: austinmc
+author: corrinnems
+ms.author: comartin
 ms.reviewer: aakashb
 ms.date: 09/30/2026
 ms.service: azure-monitor

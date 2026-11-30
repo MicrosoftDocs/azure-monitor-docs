@@ -4,8 +4,8 @@ description: Learn how to assign Code Optimizations work items from the Azure po
 ms.topic: how-to
 ms.service: azure-monitor
 ms.subservice: optimization-insights
-author: austinmccollum
-ms.author: austinmc
+author: corrinnems
+ms.author: comartin
 ms.date: 03/17/2026
 ms.reviewer: hannahhunter
 #customer intent: As an application developer using Code Optimizations, I want to use GitHub Copilot to create and assign work items.
