@@ -1,6 +1,6 @@
 ---
-author: bandersmsft
-ms.author: banders
+author: corrinnems
+ms.author: comartin
 ms.service: azure-monitor
 ms.subservice: containers
 ms.topic: include
