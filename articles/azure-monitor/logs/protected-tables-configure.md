@@ -1,8 +1,8 @@
 ---
 title: "Configure Protected Tables in Azure Monitor Logs"
 description: "Learn how to set up protected tables in Azure Monitor Logs to isolate sensitive data and control access using RBAC, ABAC conditions, and the Privileged Monitoring Data Reader role."
-author: austinmccollum
-ms.author: austinmc
+author: corrinnems
+ms.author: comartin
 ms.date: 06/22/2026
 ms.topic: how-to
 ms.service: azure-monitor
