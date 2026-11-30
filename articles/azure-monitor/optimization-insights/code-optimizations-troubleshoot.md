@@ -1,8 +1,8 @@
 ---
 title: Troubleshoot Code Optimizations in Azure
 description: Troubleshoot Application Insights Code Optimizations in Azure Monitor. Follow a checklist of steps to resolve setup issues and start getting code insights.
-author: austinmccollum
-ms.author: austinmc
+author: corrinnems
+ms.author: comartin
 ms.reviewer: hannahhunter
 ms.service: azure-monitor
 ms.topic: troubleshooting

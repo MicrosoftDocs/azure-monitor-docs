@@ -4,8 +4,8 @@ description: Learn how Code Optimizations in Azure Application Insights uses AI 
 ms.topic: concept-article
 ms.service: azure-monitor
 ms.subservice: optimization-insights
-author: austinmccollum
-ms.author: austinmc
+author: corrinnems
+ms.author: comartin
 ms.date: 03/13/2026
 ms.reviewer: hannahhunter
 ms.collection: ce-skilling-ai-copilot
