@@ -35,7 +35,7 @@ Onboarding steps by method are listed below. For the onboarding options for Cont
 
 ##### [CLI](#tab/cli)
 
-See the *[Set up Container Network Logs with Advanced Container Networking Services](/azure/aks/how-to-configure-container-network-logs?tabs=cilium)* article for a tutorial on enabling Container Flow logs, which also covers pre-requisities and limitations. 
+See the *[Set up Container Network Logs with Advanced Container Networking Services](/azure/aks/how-to-configure-container-network-logs?tabs=cilium)* article for a tutorial on enabling Container Flow logs, which also covers prerequisites and limitations. 
 
 
 ##### [Azure Resource Manager](#tab/arm)
