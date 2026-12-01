@@ -26,4 +26,5 @@ When you specify the tables to collect using CLI or BICEP/ARM, you specify strea
 | Microsoft-ContainerInsights-Group-Default | Group stream that includes all of the above streams.<sup>2</sup> |
 
 <sup>1</sup> Don't use both Microsoft-ContainerLogV2 and Microsoft-ContainerLogV2-HighScale together. This will result in duplicate data.
+
 <sup>2</sup> Use the group stream as a shorthand to specifying all the individual streams. If you want to collect a specific set of streams then specify each stream individually instead of using the group stream.
