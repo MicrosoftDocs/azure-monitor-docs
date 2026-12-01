@@ -2,7 +2,7 @@
 title: Monitor your AKS cluster network with Azure Monitor 
 description: Collect metrics and logs for network monitoring from your AKS cluster using Azure Monitor
 ms.topic: how-to
-ms.date: 05/21/2025
+ms.date: 11/23/2026
 ---
 
 #  Monitor your AKS cluster network with Azure Monitor 
@@ -35,7 +35,7 @@ Onboarding steps by method are listed below. For the onboarding options for Cont
 
 ##### [CLI](#tab/cli)
 
-See the *[Set up Container Network Logs with Advanced Container Networking Services](/azure/aks/how-to-configure-container-network-logs?tabs=cilium)* article for a tutorial on enabling Container Flow logs, which also covers pre-requisities and limitations. 
+See the *[Set up Container Network Logs with Advanced Container Networking Services](/azure/aks/how-to-configure-container-network-logs?tabs=cilium)* article for a tutorial on enabling Container Flow logs, which also covers prerequisites and limitations. 
 
 
 ##### [Azure Resource Manager](#tab/arm)
@@ -58,15 +58,17 @@ See the *[Set up Container Network Logs with Advanced Container Networking Servi
 | workspaceResourceId                     | Azure Resource ID of the Azure Log Analytics Workspace                                                                 |
 | workspaceRegion                         | Azure Region of the Azure Log Analytics Workspace                                                                      |
 | enableContainerLogV2                    | Flag to indicate whether to use ContainerLogV2 or not.                                                                 |
-| enableRetinaNetworkFlowLogs             | Flag to indicate whether to enable Retina Network Flow Logs or not. This MUST be true                                  |
+| enableRetinaNetworkFlowLogs             | Flag to indicate whether to enable Container Network Logs or not. This value must be true. Sets `containerNetworkLogs` to `Enabled` in the cluster's `azureMonitorProfile.containerInsights`. |
+| disablePrometheusMetricsScraping        | Flag to indicate whether to disable Prometheus metrics scraping by the Container insights agent. Default is false.     |
 | enableSyslog                            | Flag to indicate to enable Syslog collection or not.                                                                   |
 | syslogLevels                            | Log levels for Syslog collection                                                                                       |
 | syslogFacilities                        | Facilities for Syslog collection                                                                                       |
+| syslogPort                              | Host port that the agent uses for Syslog collection. Default is 28330.                                                 |
 | resourceTagValues                       | Azure Resource Tags to use on AKS, Azure Monitor Data Collection Rule, and Azure Monitor Data collection endpoint etc. |
 | dataCollectionInterval                  | Data collection interval for applicable inventory and perf data collection. Default is 1m                              |
 | namespaceFilteringModeForDataCollection | Data collection namespace filtering mode for applicable inventory and perf data collection. Default is off             |
 | namespacesForDataCollection             | Namespaces for data collection for applicable for inventory and perf data collection.                                  |
-| streams                                 | Streams for data collection.  For retina networkflow logs feature, include "Microsoft-RetinaNetworkFlowLogs"           |
+| streams                                 | Streams for data collection.  For container network logs feature, include "Microsoft-ContainerNetworkLogs"             |
 | useAzureMonitorPrivateLinkScope         | Flag to indicate whether to configure Azure Monitor Private Link Scope or not.                                         |
 | azureMonitorPrivateLinkScopeResourceId  |  Azure Resource ID of the Azure Monitor Private Link Scope.                                                            |
 
@@ -102,10 +104,8 @@ These are available in the [Bicep onboarding folder](https://github.com/microsof
 | workspaceResourceId                     | Azure Resource ID of the Azure Log Analytics Workspace                                                                 |
 | workspaceRegion                         | Azure Region of the Azure Log Analytics Workspace                                                                      |
 | enableContainerLogV2                    | Flag to indicate whether to use ContainerLogV2 or not.                                                                 |
-| enableContainerNetworkLogs             | Flag to indicate whether to enable Container Network Logs or not. This MUST be true                                  |
-| enableSyslog                            | Flag to indicate to enable Syslog collection or not.                                                                   |
-| syslogLevels                            | Log levels for Syslog collection                                                                                       |
-| syslogFacilities                        | Facilities for Syslog collection                                                                                       |
+| enableRetinaNetworkFlowLogs             | Flag to indicate whether to enable Container Network Logs or not. This value must be true. Sets `containerNetworkLogs` to `Enabled` in the cluster's `azureMonitorProfile.containerInsights`. |
+| disablePrometheusMetricsScraping        | Flag to indicate whether to disable Prometheus metrics scraping by the Container insights agent. Default is false.     |
 | resourceTagValues                       | Azure Resource Tags to use on AKS, Azure Monitor Data Collection Rule, and Azure Monitor Data collection endpoint etc. |
 | dataCollectionInterval                  | Data collection interval for applicable inventory and perf data collection. Default is 1m                              |
 | namespaceFilteringModeForDataCollection | Data collection namespace filtering mode for applicable inventory and perf data collection. Default is off             |
@@ -113,6 +113,8 @@ These are available in the [Bicep onboarding folder](https://github.com/microsof
 | streams                                 | Streams for data collection.  For container network logs feature, include "Microsoft-ContainerNetworkLogs"           |
 | useAzureMonitorPrivateLinkScope         | Flag to indicate whether to configure Azure Monitor Private Link Scope or not.                                         |
 | azureMonitorPrivateLinkScopeResourceId  |  Azure Resource ID of the Azure Monitor Private Link Scope.                                                            |
+
+To also collect Syslog data, use the [Bicep Syslog template](https://github.com/microsoft/Docker-Provider/tree/ci_prod/scripts/onboarding/aks/onboarding-msi-bicep-syslog) instead. This template adds the `syslogLevels`, `syslogFacilities`, and `syslogPort` parameters.
 
 3. Deploy the Bicep template:
 
