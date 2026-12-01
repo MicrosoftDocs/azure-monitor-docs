@@ -94,7 +94,7 @@ Enable Managed Grafana for your cluster at the same time that you enable scrapin
 - The Azure Monitor workspace and Azure Managed Grafana workspace must already be created.
 - The template needs to be deployed in the same resource group as the Azure Managed Grafana workspace.
 - Users with the User Access Administrator role in the subscription of the AKS cluster can enable the Monitoring Reader role directly by deploying the template.
-- If the Azure Managed Grafana instance is in a subscription other than the Azure Monitor Workspaces subscription, register the Azure Monitor Workspace subscription with the `Microsoft.Dashboard` resource provider by following [this documentation](/azure/azure-resource-manager/management/resource-providers-and-types#register-resource-provider).
+- If the Azure Managed Grafana instance is in a subscription other than the Azure Monitor Workspaces subscription, register the Azure Monitor Workspaces subscription with the `Microsoft.Dashboard` resource provider by following [this documentation](/azure/azure-resource-manager/management/resource-providers-and-types#register-resource-provider).
 
 #### [Azure portal](#tab/azure-portal)
 
@@ -320,7 +320,7 @@ Update the `azure_monitor_workspace_integrations` block in `main.tf` with the li
 Pass the variables for `annotations_allowed` and `labels_allowed` keys in main.tf only when those values exist. These blocks are optional.
 
 > [!NOTE]
-> Edit the main.tf file appropriately before running the terraform template. Add in any existing azure_monitor_workspace_integrations values to the grafana resource before running the template. Else, older values get deleted and replaced with what is there in the template during deployment. Users with 'User Access Administrator' role in the subscription  of the AKS cluster can enable 'Monitoring Reader' role directly by deploying the template. Edit the grafanaSku parameter if you're using a nonstandard SKU and finally run this template in the Grafana Resource's resource group.
+> Edit the main.tf file appropriately before running the Terraform template. Add in any existing azure_monitor_workspace_integrations values to the Grafana resource before running the template. Else, older values get deleted and replaced with what is there in the template during deployment. Users with 'User Access Administrator' role in the subscription  of the AKS cluster can enable 'Monitoring Reader' role directly by deploying the template. Edit the grafanaSku parameter if you're using a nonstandard SKU and finally run this template in the Grafana Resource's resource group.
 
 ### [Azure portal](#tab/azure-portal)
 
@@ -447,7 +447,7 @@ The following table describes each of the settings in the log configuration file
 | Name | Description |
 | ---- | ----------- |
 | `interval` | Determines how often the agent collects data. Valid values are _1m_ - _30m_ in _1m_ intervals If the value is outside the allowed range, then it defaults to _1m_.<br><br>Default: 1m. |
-| `namespaceFilteringMode` | _Include_: Collects only data from the values in the _namespaces_ field.<br>_Exclude_: Collects data from all namespaces except for the values in the _namespaces_ field.<br>_Off_: Ignores any _namespace_ selections and collect data on all namespaces.<br><br>Default: Off |
+| `namespaceFilteringMode` | _Include_: Collects only data from the values in the _namespaces_ field.<br>_Exclude_: Collects data from all namespaces except for the values in the _namespaces_ field.<br>_Off_: Ignores any _namespace_ selections and collects data on all namespaces.<br><br>Default: Off |
 | `namespaces` | Array of comma separated Kubernetes namespaces to collect inventory and perf data based on the _namespaceFilteringMode_.<br>For example, _namespaces = ["kube-system", "default"]_ with an _Include_ setting collects only these two namespaces. With an _Exclude_ setting, the agent collects data from all other namespaces except for _kube-system_ and _default_. With an _Off_ setting, the agent collects data from all namespaces including _kube-system_ and _default_. Invalid and unrecognized namespaces are ignored.<br><br>None. |
 | `enableContainerLogV2` | Boolean flag to enable ContainerLogV2 schema. If set to true, the stdout/stderr Logs are ingested to [ContainerLogV2](container-insights-logs-schema.md) table. If not, the container logs are ingested to **ContainerLog** table, unless otherwise specified in the ConfigMap. When specifying the individual streams, you must include the corresponding table for ContainerLog or ContainerLogV2.<br><br>Default: True |
 | `streams` | An array of table streams to collect. See [Stream values](#stream-values) for a list of the valid streams and their corresponding tables.<br><br>Default: Microsoft-ContainerInsights-Group-Default |
@@ -569,7 +569,7 @@ terraform plan -out main.tfplan
 
 > [!TIP]
 >
-> - Edit the `main.tf` file appropriately before running the terraform template.
+> - Edit the `main.tf` file appropriately before running the Terraform template.
 > - Data will start flowing after 10 minutes since the cluster needs to be ready first.
 > - WorkspaceID needs to match the format `/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/example-resource-group/providers/Microsoft.OperationalInsights/workspaces/workspaceValue`.
 > - If resource group already exists, run `terraform import azurerm_resource_group.rg /subscriptions/<Subscription_ID>/resourceGroups/<Resource_Group_Name>` before terraform plan.
