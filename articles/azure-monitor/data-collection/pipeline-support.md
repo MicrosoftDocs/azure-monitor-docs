@@ -31,6 +31,7 @@ Azure Monitor pipeline supports the following Kubernetes distributions and versi
 - VMware Tanzu Kubernetes Grid multicloud (TKGm) v1.28.11.
 - SUSE Rancher K3s v1.33.3+k3s1.
 - AKS Arc v1.32.7.
+- OpenShift supported starting with Strato version 1.6.1.
 
 These entries are the officially supported configurations. Other Kubernetes distributions or versions might technically run the extension, but they're not supported unless they're listed here. Availability also depends on Azure Arc-enabled Kubernetes and the required Certificate Manager extension being supported in the cluster region.
 
