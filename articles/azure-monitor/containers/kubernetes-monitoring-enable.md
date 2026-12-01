@@ -5,7 +5,7 @@ ms.service: azure-monitor
 ms.topic: how-to
 ms.custom: devx-track-azurecli, linux-related-content
 ms.reviewer: aul
-ms.date: 08/18/2026
+ms.date: 11/23/2026
 ai-usage: ai-assisted
 ---
 
@@ -94,7 +94,7 @@ Enable Managed Grafana for your cluster at the same time that you enable scrapin
 - The Azure Monitor workspace and Azure Managed Grafana workspace must already be created.
 - The template needs to be deployed in the same resource group as the Azure Managed Grafana workspace.
 - Users with the User Access Administrator role in the subscription of the AKS cluster can enable the Monitoring Reader role directly by deploying the template.
-- If the Azure Managed Grafana instance is in a subscription other than the Azure Monitor Workspaces subscription, register the Azure Monitor Workspace subscription with the `Microsoft.Dashboard` resource provider by following [this documentation](/azure/azure-resource-manager/management/resource-providers-and-types#register-resource-provider).
+- If the Azure Managed Grafana instance is in a subscription other than the Azure Monitor Workspaces subscription, register the Azure Monitor Workspaces subscription with the `Microsoft.Dashboard` resource provider by following [this documentation](/azure/azure-resource-manager/management/resource-providers-and-types#register-resource-provider).
 
 #### [Azure portal](#tab/azure-portal)
 
@@ -320,7 +320,7 @@ Update the `azure_monitor_workspace_integrations` block in `main.tf` with the li
 Pass the variables for `annotations_allowed` and `labels_allowed` keys in main.tf only when those values exist. These blocks are optional.
 
 > [!NOTE]
-> Edit the main.tf file appropriately before running the terraform template. Add in any existing azure_monitor_workspace_integrations values to the grafana resource before running the template. Else, older values get deleted and replaced with what is there in the template during deployment. Users with 'User Access Administrator' role in the subscription  of the AKS cluster can enable 'Monitoring Reader' role directly by deploying the template. Edit the grafanaSku parameter if you're using a nonstandard SKU and finally run this template in the Grafana Resource's resource group.
+> Edit the main.tf file appropriately before running the Terraform template. Add in any existing azure_monitor_workspace_integrations values to the Grafana resource before running the template. Else, older values get deleted and replaced with what is there in the template during deployment. Users with 'User Access Administrator' role in the subscription  of the AKS cluster can enable 'Monitoring Reader' role directly by deploying the template. Edit the grafanaSku parameter if you're using a nonstandard SKU and finally run this template in the Grafana Resource's resource group.
 
 ### [Azure portal](#tab/azure-portal)
 
@@ -447,7 +447,7 @@ The following table describes each of the settings in the log configuration file
 | Name | Description |
 | ---- | ----------- |
 | `interval` | Determines how often the agent collects data. Valid values are _1m_ - _30m_ in _1m_ intervals If the value is outside the allowed range, then it defaults to _1m_.<br><br>Default: 1m. |
-| `namespaceFilteringMode` | _Include_: Collects only data from the values in the _namespaces_ field.<br>_Exclude_: Collects data from all namespaces except for the values in the _namespaces_ field.<br>_Off_: Ignores any _namespace_ selections and collect data on all namespaces.<br><br>Default: Off |
+| `namespaceFilteringMode` | _Include_: Collects only data from the values in the _namespaces_ field.<br>_Exclude_: Collects data from all namespaces except for the values in the _namespaces_ field.<br>_Off_: Ignores any _namespace_ selections and collects data on all namespaces.<br><br>Default: Off |
 | `namespaces` | Array of comma separated Kubernetes namespaces to collect inventory and perf data based on the _namespaceFilteringMode_.<br>For example, _namespaces = ["kube-system", "default"]_ with an _Include_ setting collects only these two namespaces. With an _Exclude_ setting, the agent collects data from all other namespaces except for _kube-system_ and _default_. With an _Off_ setting, the agent collects data from all namespaces including _kube-system_ and _default_. Invalid and unrecognized namespaces are ignored.<br><br>None. |
 | `enableContainerLogV2` | Boolean flag to enable ContainerLogV2 schema. If set to true, the stdout/stderr Logs are ingested to [ContainerLogV2](container-insights-logs-schema.md) table. If not, the container logs are ingested to **ContainerLog** table, unless otherwise specified in the ConfigMap. When specifying the individual streams, you must include the corresponding table for ContainerLog or ContainerLogV2.<br><br>Default: True |
 | `streams` | An array of table streams to collect. See [Stream values](#stream-values) for a list of the valid streams and their corresponding tables.<br><br>Default: Microsoft-ContainerInsights-Group-Default |
@@ -456,6 +456,8 @@ The following table describes each of the settings in the log configuration file
 
 > [!IMPORTANT]
 > The template must be deployed in the same resource group as the cluster.
+
+The templates enable Container insights through the cluster's `azureMonitorProfile.containerInsights` property instead of the `omsagent` add-on profile. You can deploy them on a cluster that already has the monitoring add-on enabled.
 
 ### Download and install template
 
@@ -473,28 +475,34 @@ The following table describes each of the settings in the log configuration file
    - Template file: [https://aka.ms/aks-enable-monitoring-msi-onboarding-template-file](https://aka.ms/aks-enable-monitoring-msi-onboarding-template-file)
    - Parameter file: [https://aka.ms/aks-enable-monitoring-msi-onboarding-template-parameter-file](https://aka.ms/aks-enable-monitoring-msi-onboarding-template-parameter-file)
 
-1. Edit the following values in the parameter file. The same set of values are used for both the ARM and Bicep templates. Retrieve the resource ID of the resources from the **JSON View** of their **Overview** page.
+1. Edit the following values in the parameter file. The ARM and Bicep templates share most parameters. The table notes parameters that only some templates support. Retrieve the resource ID of the resources from the **JSON View** of their **Overview** page.
 
     | Parameter | Description |
     | --------- | ----------- |
     | `aksResourceId` | Resource ID of the cluster. |
     | `aksResourceLocation` | Location of the cluster. |
     | `workspaceResourceId` | Resource ID of the Log Analytics workspace. |
+    | `workspaceRegion` | Location of the Log Analytics workspace. The data collection rule (DCR) is created in this region. |
     | `resourceTagValues` | Tag values specified for the existing Container insights extension data collection rule (DCR) of the cluster and the name of the DCR. The name will be `MSCI-<clusterName>-<clusterRegion>` and this resource created in an AKS clusters resource group. For first time onboarding, you can set arbitrary tag values. |
     | `enableRetinaNetworkFlowLogs` | Flag to indicate whether to enable Retina Network Flow Logs. |
     | `enableContainerLogV2` | Boolean flag to enable ContainerLogV2 schema. If set to true, the stdout/stderr Logs are sent to [ContainerLogV2](container-insights-logs-schema.md) table. If not, the container logs are sent to **ContainerLog** table, unless otherwise specified in the ConfigMap. When specifying the individual streams, you must include the corresponding table for ContainerLog or ContainerLogV2. |
-    | `enableSyslog` | Specifies whether Syslog collection should be enabled. |
-    | `syslogLevels` | If Syslog collection is enabled, it specifies the log levels to collect. |
+    | `disablePrometheusMetricsScraping` | Set to `true` to turn off Prometheus metrics scraping by the Container insights agent. This setting doesn't affect Azure Monitor managed service for Prometheus.<br><br>Default: `false` |
+    | `enableSyslog` | ARM template only. Specifies whether Syslog collection should be enabled. |
+    | `syslogLevels` | ARM and Bicep Syslog templates only. If Syslog collection is enabled, it specifies the log levels to collect. |
+    | `syslogFacilities` | ARM and Bicep Syslog templates only. If Syslog collection is enabled, it specifies the Syslog facilities to collect. |
+    | `syslogPort` | ARM and Bicep Syslog templates only. Host port on each node that the Container insights agent uses to receive Syslog messages. Change it only if the default port is already in use on your nodes. Valid values are 1 - 65535.<br><br>Default: `28330` |
     | `dataCollectionInterval` | Determines how often the agent collects data. Valid values are _1m_ - _30m_ in _1m_ intervals The default value is _1m_. If the value is outside the allowed range, then it defaults to _1m_. |
     | `namespaceFilteringModeForDataCollection` | _Include_: Collects only data from the values in the _namespaces_ field. <br> _Exclude_: Collects data from all namespaces except for the values in the _namespaces_ field. <br> _Off_: Ignores any _namespace_ selections and collects data on all namespaces. |
     | `namespacesForDataCollection` | Array of comma separated Kubernetes namespaces to collect inventory and perf data based on the _namespaceFilteringMode_.<br>For example, _namespaces = ["kube-system", "default"]_ with an _Include_ setting collects only these two namespaces. With an _Exclude_ setting, the agent collects data from all other namespaces except for _kube-system_ and _default_. With an _Off_ setting, the agent collects data from all namespaces including _kube-system_ and _default_. Invalid and unrecognized namespaces are ignored. |
-    | `streams` | An array of table streams. See [Stream values](#stream-values) for a list of the valid streams and their corresponding tables. |
+    | `streams` | An array of table streams. See [Stream values](#stream-values) for a list of the valid streams and their corresponding tables. Don't include `Microsoft-Syslog`. When Syslog collection is enabled, the template adds the Syslog stream itself. |
     | `useAzureMonitorPrivateLinkScope` | Specifies whether to use private link for the cluster connection to Azure Monitor. |
     | `azureMonitorPrivateLinkScopeResourceId` | If private link is used, resource ID of the private link scope. |
 
 1. Deploy the template with the parameter file by using any valid method for deploying Resource Manager templates. For examples of different methods, see [Deploy the sample templates](../resource-manager-samples.md#deploy-the-sample-templates).
 
 ### [Terraform](#tab/terraform)
+
+The Terraform templates manage the AKS cluster with the [AzAPI provider](/azure/developer/terraform/overview-azapi-provider) (`azapi_resource.k8s`) and enable Container insights through the cluster's `azureMonitorProfile.containerInsights` property. The AzureRM provider manages the data collection rule (DCR) and data collection rule association (DCRA). The templates require Terraform 1.8 or later and AzAPI provider 2.12 or later.
 
 **New AKS cluster**
 
@@ -503,7 +511,7 @@ The following table describes each of the settings in the log configuration file
    - Syslog: [https://aka.ms/enable-monitoring-msi-syslog-terraform](https://aka.ms/enable-monitoring-msi-syslog-terraform)
    - No Syslog: [https://aka.ms/enable-monitoring-msi-terraform](https://aka.ms/enable-monitoring-msi-terraform)
 
-1. Adjust the `azurerm_kubernetes_cluster` resource in _main.tf_ based on your cluster settings.
+1. Adjust the `body.properties` of the `azapi_resource.k8s` resource in _main.tf_ based on your cluster settings.
 1. Update parameters in _variables.tf_ to replace values in "<>":
 
     | Parameter | Description |
@@ -514,35 +522,54 @@ The following table describes each of the settings in the log configuration file
     | `workspace_resource_id` | Use the resource ID of your Log Analytics workspace. |
     | `workspace_region` | Use the location of your Log Analytics workspace. |
     | `resource_tag_values` | Match the existing tag values specified for the existing Container insights extension data collection rule (DCR) of the cluster and the name of the DCR. The name matches `MSCI-<clusterName>-<clusterRegion>` and this resource is created in the same resource group as the AKS clusters. For first time onboarding, you can set the arbitrary tag values. |
-    | `enabledContainerLogV2` | Set this parameter value to be true to use the default recommended ContainerLogV2. |
+    | `enableContainerLogV2` | Set this parameter value to true to use the default recommended ContainerLogV2. |
+    | `disable_prometheus_metrics_scraping` | Set to `true` to turn off Prometheus metrics scraping by the Container insights agent. This setting doesn't affect Azure Monitor managed service for Prometheus. Default: `false`. |
+    | `syslog_port` | Syslog template only. Host port on each node that the Container insights agent uses to receive Syslog messages. Valid values are 1 - 65535. Default: `28330`. |
     | Cost optimization parameters | Refer to [Data collection parameters](container-insights-cost-config.md#data-collection-parameters) |
-    | `streams` | Streams for data collection. See [Stream values](#stream-values). |
+    | `streams` | Streams for data collection. See [Stream values](#stream-values). For the Syslog template, don't include `Microsoft-Syslog`; the template adds the Syslog stream itself. |
     | `use_azure_monitor_private_link_scope` | Flag to indicate whether to configure Azure Monitor Private Link Scope. |
     | `azure_monitor_private_link_scope_resource_id` | Azure Resource ID of the Azure Monitor Private Link Scope. |
 
 1. Run `terraform init -upgrade` to initialize the Terraform deployment.
-1. Run `terraform plan -out main.tfplan` to initialize the Terraform deployment.
+1. Run `terraform plan -out main.tfplan` to create an execution plan.
 1. Run `terraform apply main.tfplan` to apply the execution plan to your cloud infrastructure.
 
-**Existing AKS cluster**
+**Existing cluster deployed with an earlier version of these templates**
 
-1. Import the existing cluster resource first with the command: `terraform import azurerm_kubernetes_cluster.k8s <aksResourceId>`.
-1. Add the oms_agent add-on profile to the existing azurerm_kubernetes_cluster resource.
+Earlier versions of the templates managed the cluster with the AzureRM `azurerm_kubernetes_cluster.k8s` resource and the `oms_agent` block. The current templates include a `moved` block that migrates the cluster's Terraform state from `azurerm_kubernetes_cluster.k8s` to `azapi_resource.k8s` without recreating the cluster.
 
-    ```Terraform
-    oms_agent {
-        log_analytics_workspace_id = var.workspace_resource_id
-        msi_auth_for_monitoring_enabled = true
-      }
-    ```
+1. Back up your Terraform state file securely.
+1. Download the current templates and carry over your cluster settings and variable values.
+1. Make sure you use Terraform 1.8 or later, then run `terraform init -upgrade` to install AzAPI provider 2.12 or later.
+1. Run `terraform plan -out main.tfplan`. Confirm that the plan reports that `azurerm_kubernetes_cluster.k8s` moved to `azapi_resource.k8s` and updates the cluster in place.
 
-1. Copy the DCR and DCRA resources from the Terraform templates.
-1. Run `terraform plan -out main.tfplan` and make sure the change is adding the oms_agent property. Note: If the `azurerm_kubernetes_cluster` resource defined is different during terraform plan, the existing cluster gets destroyed and recreated.
+    > [!CAUTION]
+    > Don't apply a plan that destroys or replaces the cluster. If the plan shows `must be replaced` or `destroy` for the cluster, adjust `body.properties` of `azapi_resource.k8s` to match your cluster and run the plan again.
+
 1. Run `terraform apply main.tfplan` to apply the execution plan to your cloud infrastructure.
+
+If your tool can't move state between providers, such as OpenTofu, remove the `moved` block from _main.tf_ and migrate the state manually. These commands change only Terraform ownership, not the Azure cluster. Don't run `terraform apply` between removing and importing the state entry.
+
+```bash
+terraform init -upgrade
+terraform state rm azurerm_kubernetes_cluster.k8s
+terraform import azapi_resource.k8s "<aksResourceId>?api-version=2026-07-01"
+terraform plan -out main.tfplan
+```
+
+**Existing AKS cluster not managed by Terraform**
+
+1. Download the template and adjust `body.properties` of the `azapi_resource.k8s` resource in _main.tf_ to match your existing cluster.
+1. Import the existing cluster with the command: `terraform import azapi_resource.k8s "<aksResourceId>?api-version=2026-07-01"`.
+1. Run `terraform plan -out main.tfplan` and make sure the only change to the cluster is adding `azureMonitorProfile.containerInsights`. If the plan shows that the cluster is destroyed or replaced, don't apply it.
+1. Run `terraform apply main.tfplan` to apply the execution plan to your cloud infrastructure.
+
+> [!NOTE]
+> If you don't otherwise manage the cluster with Terraform, consider using the [Azure CLI](#enable-container-insights-and-logging-on-an-aks-cluster) or the Bicep/ARM templates instead. They enable Container insights without taking ownership of the cluster's full configuration.
 
 > [!TIP]
 >
-> - Edit the `main.tf` file appropriately before running the terraform template.
+> - Edit the `main.tf` file appropriately before running the Terraform template.
 > - Data will start flowing after 10 minutes since the cluster needs to be ready first.
 > - WorkspaceID needs to match the format `/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/example-resource-group/providers/Microsoft.OperationalInsights/workspaces/workspaceValue`.
 > - If resource group already exists, run `terraform import azurerm_resource_group.rg /subscriptions/<Subscription_ID>/resourceGroups/<Resource_Group_Name>` before terraform plan.
@@ -620,8 +647,10 @@ The **Collected data** option allows you to select the tables that are populated
     ```
 
 1. After you create the policy definition, in the Azure portal, select **Policy** and then **Definitions**. Select the policy definition you created.
-1. Select **Assign** and fill in the details on the **Parameters** tab. Select **Review + Create**.
+1. Select **Assign** and fill in the details on the **Parameters** tab. The parameters match the [Bicep/ARM template parameters](#download-and-install-template), including `disablePrometheusMetricsScraping` and `syslogPort`. Select **Review + Create**.
 1. If you want to apply the policy to an existing cluster, create a **Remediation task** for that cluster resource from **Policy Assignment**.
+
+The policy evaluates the cluster's `azureMonitorProfile.containerInsights.enabled` property. Remediation creates the Container insights DCR and DCRA, then enables `azureMonitorProfile.containerInsights` on the cluster. The policy assignment's managed identity needs the **Contributor** role at the assignment scope. If the Log Analytics workspace is outside the assignment scope, also assign the identity a role on the workspace that allows the DCR to reference it.
 
 ---
 
@@ -920,7 +949,23 @@ Use the `aks show` command to find out whether the solution is enabled, the Log 
 az aks show --resource-group <resourceGroupofAKSCluster> --name <nameofAksCluster>
 ```
 
-The command returns JSON-formatted information about the solution. The `addonProfiles` section should include information on the `omsagent` as in the following example:
+The command returns JSON-formatted information about the solution. If you enabled Container insights by using the Bicep/ARM, Terraform, or Azure Policy templates, the `azureMonitorProfile` section includes `containerInsights` as in the following example:
+
+```output
+"azureMonitorProfile": {
+    "containerInsights": {
+        "containerNetworkLogs": null,
+        "disablePrometheusMetricsScraping": null,
+        "enabled": true,
+        "logAnalyticsWorkspaceResourceId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourcegroups/my-resource-group/providers/microsoft.operationalinsights/workspaces/my-workspace",
+        "syslogPort": null
+    },
+}
+```
+
+A `null` value means the default is used: Prometheus metrics scraping is enabled, and Syslog uses port 28330.
+
+The `addonProfiles` section should include information on the `omsagent` as in the following example. AKS populates this section for clusters enabled through `azureMonitorProfile.containerInsights` too:
 
 ```output
 "addonProfiles": {
