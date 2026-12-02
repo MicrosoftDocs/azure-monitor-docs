@@ -2,8 +2,8 @@
 title: Manage access to Log Analytics workspaces
 description: This article explains how you can manage access to data stored in a Log Analytics workspace in Azure Monitor by using resource, workspace, or table-level permissions.
 ms.topic: how-to
-ms.reviewer: MeirMen
-ms.date: 09/02/2026
+ms.reviewer: tylerkight, luisaal
+ms.date: 12/02/2026
 ms.custom: devx-track-azurepowershell
 
 ---
@@ -218,6 +218,10 @@ The Log Analytics Reader role includes the following Azure actions:
 | Action | `*/read` | Ability to view all Azure resources and resource configuration.<br>Includes viewing:<br>- Virtual machine extension status.<br>- Configuration of Azure diagnostics on resources.<br>- All properties and settings of all resources.<br><br>For workspaces, allows full unrestricted permissions to read the workspace settings and query data. See more granular options in the preceding list. |
 | Action | `Microsoft.Support/*` | Ability to open support cases. |
 | Not Action | `Microsoft.OperationalInsights/workspaces/sharedKeys/read` | Prevents reading of workspace key required to use the data collection API and to install agents. This prevents the user from adding new resources to the workspace. |
+
+> [!NOTE]
+> The Azure portal doesn't support adding or editing custom conditions for Log Analytics Data Reader because the role already has a built-in condition. The **Conditions** tab is disabled when you assign this role. You can still add or edit custom role assignment conditions by using ARM templates, the REST API, or other programmatic methods.
+
 
 #### Log Analytics Contributor
 
