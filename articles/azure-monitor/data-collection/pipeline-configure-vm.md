@@ -1,15 +1,15 @@
 ---
 title: Configure Azure Monitor pipeline on Linux VMs (preview)
-description: Learn how to configure Azure Monitor pipeline on Linux VMs in Azure and Arc-enabled Linux servers, and send Syslog and CEF to Log Analytics.
+description: Learn how to configure Azure Monitor pipeline on Linux VMs in Azure and Arc-enabled Linux servers to collect Syslog, CEF, and OpenTelemetry data.
 ms.topic: how-to
-ms.date: 11/23/2026
+ms.date: 12/01/2026
 ms.custom: devx-track-azurecli, devx-track-bicep
 ai-usage: ai-generated
 ---
 
 # Configure Azure Monitor pipeline on Linux VMs (preview)
 
-Run [Azure Monitor pipeline](pipeline-overview.md) on a Linux virtual machine (VM) in Azure or an Azure Arc-enabled Linux server to receive Syslog and Common Event Format (CEF) data from network devices, applications, and other senders without deploying Kubernetes. The Azure Monitor pipeline VM extension runs the pipeline, and data collection rules (DCRs) define its listeners, processing, and destinations.
+Run [Azure Monitor pipeline](pipeline-overview.md) on a Linux virtual machine (VM) in Azure or an Azure Arc-enabled Linux server to receive Syslog, Common Event Format (CEF), and OpenTelemetry (OTel) logs, metrics, and traces from network devices, applications, and other senders without deploying Kubernetes. The Azure Monitor pipeline VM extension runs the pipeline, and data collection rules (DCRs) define its listeners, processing, and destinations.
 
 These instructions apply to Azure Monitor pipeline VM extension version 0.2 or later. The Bicep walkthrough uses an existing Azure VM and Log Analytics workspace. For Arc deployment differences, see [Arc-enabled Linux servers](#arc-enabled-linux-servers).
 
@@ -519,6 +519,39 @@ CEF uses the same Syslog endpoints. To retain Syslog collection and also send CE
    ```
 
    Verify both delivery and the parsed fields. A successful Syslog test doesn't establish that CEF parsing and the `CommonSecurityLog` destination work.
+
+## Add OpenTelemetry collection
+
+OTel logs, metrics, and traces over OTLP/gRPC are supported in preview through the VM extension's DCR-based configuration. Use the latest available VM extension version for your hosting option and region.
+
+Extend the existing VM configuration rather than deploying the Kubernetes OTel template unchanged:
+
+1. Prepare a Log Analytics workspace for logs and traces and an Azure Monitor workspace for metrics. Use the same region for the DCRs and their destination workspaces, as described in the [OTel destination prerequisites](pipeline-configure-cli.md#prepare-the-otel-deployment).
+
+1. Append this endpoint to `settingsDcr.properties.pipelineSettings.endpoints`. It uses the existing `plaintext` TLS configuration for local testing only. Retain the existing Syslog endpoints.
+
+   ```bicep
+   {
+     name: 'otlp-grpc'
+     type: 'otlp'
+     networkingConfig: {
+       endpoint: '127.0.0.1:4317'
+       transportProtocol: 'tcp'
+       ingressProtocol: 'grpc'
+       tlsConfiguration: 'plaintext'
+     }
+   }
+   ```
+
+1. Extend the data source DCR with the `otelLogs`, `otelMetrics`, and `otelTraces` sources, destinations, and dataflows from the [OTel DCR example](pipeline-configure-cli.md#deploy-the-otel-arm-template). Adapt its resource references to your VM template and retain existing Syslog and CEF configuration. Set each OTel source's `mode` to `pipeline` and `endpointRouting` to `['otlp-grpc']`. Add a `references.pipelineSettingsEndpointRouting` entry named `otlp-grpc` with `pipelineSettingsResourceId: settingsDcr.id`. Don't add `otlp-grpc` to the Syslog-only `endpointNames` array.
+
+   Route logs and traces to `destinations.logAnalytics` and metrics to `destinations.monitoringAccounts`. If you need log fan-out to a second workspace, use a separate data source DCR, as in the shared example.
+
+1. Retain the VM-scoped associations and the host's **Monitoring Metrics Publisher** role assignment. Associate any additional data source DCR with the same VM or Arc machine and grant the host's identity that role on it. Don't copy the Kubernetes association scopes or `scopeToResourceId` from the shared template.
+
+1. For remote senders, use the [file-based TLS configuration](#connect-remote-senders-securely) on the host. Change the OTLP endpoint to `0.0.0.0:4317`, select the configured TLS entry, and permit TCP 4317 only from approved sender IP address ranges. Configure the OTel client to use OTLP/gRPC and trust the server certificate; for mTLS, also supply a trusted client certificate and key. Kubernetes Secrets, cert-manager, and Kubernetes gateways aren't used for this VM listener.
+
+1. [Preview and redeploy](#preview-and-deploy) the updated template. Send test logs, metrics, and traces, then use the [OTel verification queries](pipeline-configure-cli.md#verify-otel-routing) in each configured destination. Verify logs in `OTelLogs`, traces in `OTelSpans` and `OTelResources`, span events in `OTelEvents`, and metrics by name through the Azure Monitor workspace's Prometheus query endpoint. Successful ingestion alone doesn't establish that metrics can be queried.
 
 ## Change configuration and plan capacity
 
