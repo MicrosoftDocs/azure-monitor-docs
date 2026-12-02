@@ -4,9 +4,9 @@ titleSuffix: Azure Monitor Log Analytics
 description: Granular RBAC in Log Analytics enables you to define data access in a fine-grained manner.
 services: azure-monitor
 sub-service: logs
-ms.reviewer: rofrenke
+ms.reviewer: tylerkight, luisaal
 ms.topic: concept-article
-ms.date: 11/02/2025
+ms.date: 12/02/2026
 
 # Customer intent: As an Azure administrator, I want to understand how to use attribute-based access control to granularly define access in Log Analytics workspaces.
 ---
@@ -19,6 +19,9 @@ Granular role-based access control (RBAC) in Azure Monitor Log Analytics allows 
 - Separation of control and data planes
 
 If your Log Analytics architecture includes multiple workspaces to accommodate data segregation, privacy, or compliance, granular RBAC helps simplify your topology by reducing the number of workspaces required.
+
+> [!NOTE]
+> Log Analytics Data Reader includes a built-in condition that limits access to tables with a `protectionLevel` of `General`. For roles with built-in conditions, including Privileged Monitoring Data Reader, the Azure portal doesn't support adding or editing custom conditions, so the **Conditions** tab is disabled when you assign these roles. Custom role assignment conditions are supported. To add or edit them, use ARM templates, the REST API, or other programmatic methods.
 
 ## Introduction video
 
