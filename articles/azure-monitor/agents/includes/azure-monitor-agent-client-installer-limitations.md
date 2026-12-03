@@ -1,12 +1,12 @@
 ---
 ms.topic: include
-ms.date: 05/21/2025
+ms.date: 12/02/2026
 ---
 
-* The data collection rules you create for Windows client machines can only target the entire Microsoft Entra tenant scope. That is, a data collection rule you associate to a monitored object applies to all Windows client machines on which you install Azure Monitor Agent using this client installer within the tenant. **Granular targeting using data collection rules is not supported** for Windows client devices.
+* DCEs and Azure Monitor Private Link aren't supported. Devices must reach the public Azure Monitor control and ingestion endpoints directly or through a proxy.
 
-* Azure Monitor Agent doesn't support monitoring of Windows machines connected via **Azure private links**.
+* A DCR associated with the monitored object applies to all eligible Windows client devices in the Microsoft Entra tenant. **Granular targeting isn't supported**; you can't target individual devices or device groups.
 
-* The agent installed using the Windows client installer is designed mainly for Windows desktops or workstations that are **always connected**. Although you can install Azure Monitor Agent on laptops using the installer, the agent isn't optimized for battery consumption and network limitations on a laptop.
+* The client installer is designed for desktops and workstations that are always connected. You can install the agent on laptops, but it isn't optimized for battery consumption, intermittent networks, or hibernation.
 
 * Azure Monitor Metrics is not supported as a destination for Windows client devices.

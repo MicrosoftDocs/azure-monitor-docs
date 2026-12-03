@@ -1,8 +1,8 @@
 ---
-title: Set Up the Azure Monitor Agent on Windows Client Devices
-description: This article describes the instructions to install the agent on Windows 11 and 10 client OS devices, configure data collection, manage, and troubleshoot the agent.
+title: Set up Azure Monitor Agent on Windows client devices
+description: Install and configure Azure Monitor Agent on Windows 10 and Windows 11 client devices by using the client installer.
 ms.topic: install-set-up-deploy
-ms.date: 07/11/2026
+ms.date: 12/02/2026
 ms.reviewer: shseth, nmangum
 ai-usage: ai-assisted
 ms.custom:
@@ -13,14 +13,10 @@ ms.custom:
 
 # Set up the Azure Monitor Agent on Windows client devices
 
-Use the client installer to install the Azure Monitor Agent on Windows client devices and send monitoring data to your Log Analytics workspace.
-
-Both the [Azure Monitor Agent extension](azure-monitor-agent-requirements.md#virtual-machine-extension-details) and the installer install the *same underlying agent* and use data collection rules (DCRs) to configure data collection.
-
-This article explains how to install the Azure Monitor Agent on Windows client devices by using the client installer, and how to associate DCRs to them.
+Use the client installer to install Azure Monitor Agent on Windows 10 and Windows 11 client devices and send monitoring data to a Log Analytics workspace. The client installer and the [virtual machine (VM) extension](azure-monitor-agent-requirements.md#virtual-machine-extension-details) install the same underlying agent and use data collection rules (DCRs), but they use different authentication, association, and network models.
 
 > [!NOTE]
-> This article provides specific guidance for installing the Azure Monitor Agent on Windows client devices, subject to [limitations](#limitations). For standard installation and management guidance for the agent, see the [agent extension management guidance](azure-monitor-agent-manage.md).
+> This article applies only to the Windows client installer. For Azure VMs and Azure Arc-enabled servers, use the [Azure Monitor Agent extension](azure-monitor-agent-manage.md).
 
 ## Comparison with the virtual machine extension
 
@@ -32,10 +28,10 @@ Here's a comparison between the client installer and the virtual machine (VM) ex
 | Agent installed | Azure Monitor Agent | Azure Monitor Agent |
 | Authentication | Managed identity | Microsoft Entra device token |
 | Central configuration | DCRs | DCRs |
-| Associating config rules to agents | DCRs associate directly to individual VM resources | DCRs associate to a monitored object, which maps to all devices in the Microsoft Entra tenant |
-| Data upload to Log Analytics | Log Analytics endpoints | Log Analytics endpoints |
+| DCR association scope | DCRs associate directly with individual VM or Azure Arc-enabled server resources | DCRs associate with a monitored object that represents all eligible Windows client devices in the Microsoft Entra tenant |
+| Data upload to Log Analytics | Log Analytics endpoints or a data collection endpoint (DCE), depending on the configuration | Public Log Analytics endpoints only; DCEs aren't supported |
 | Feature support | All [documented features](azure-monitor-agent-overview.md) | Features dependent on the Azure Monitor Agent extension that don't require more extensions (includes support for Microsoft Sentinel Windows Event filtering) |
-| [Networking options](azure-monitor-agent-network-configuration.md) | Proxy support, private link support | Proxy support only |
+| [Networking options](azure-monitor-agent-network-configuration.md) | Proxy and Azure Monitor Private Link support | Proxy support only; Azure Monitor Private Link isn't supported |
 
 ## Supported device types
 
@@ -47,34 +43,32 @@ Here's a comparison between the client installer and the virtual machine (VM) ex
 | On-premises servers | No | [VM extension](azure-monitor-agent-requirements.md#virtual-machine-extension-details) (with Azure Arc agent) | Installs the agent by using the Azure extension framework, provided for on-premises by installing the Azure Arc agent. |
 
 > [!IMPORTANT]
-> Azure Monitor doesn't support hibernation. If the agent computer hibernates, you might lose monitoring data. This condition typically results in an error message similar to the following example.
->
-> `Failed to post health report to https://global.handler.control.monitor.azure.com on first round of tries. No fallback will be attempted. Error: {"error":{"code":"TokenExpired","message":"IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '12/27/2024 4:41:52 PM', Current time (UTC): '12/30/2024 3:00:16 PM'."}}`
+> Azure Monitor Agent doesn't support hibernation on Windows client devices. If a device hibernates, authentication tokens can expire and monitoring data can be lost.
 
 ## Prerequisites
 
 > [!div class="checklist"]
-> * The machine must be running Windows client OS version 10 RS4 or later.
+> * The device must run Windows 10 version 1803 (RS4) or later, or Windows 11.
 >
-> * To download the installer, the machine should have [C++ Redistributable version 2015)](/cpp/windows/latest-supported-vc-redist?view=msvc-170&preserve-view=true) or later installed.
+> * Install [Microsoft Visual C++ Redistributable version 2015 or later](/cpp/windows/latest-supported-vc-redist?view=msvc-170&preserve-view=true).
 >
-> * The machine must be domain-joined to a Microsoft Entra tenant (joined or hybrid joined machines). When the machine is domain-joined, the agent can fetch Microsoft Entra device tokens to authenticate and fetch DCRs from Azure.
+> * The device must be Microsoft Entra joined or Microsoft Entra hybrid joined. The agent uses the device identity to authenticate and retrieve DCRs from Azure.
 >
-> * Check whether you need tenant admin permissions on the Microsoft Entra tenant.
+> * Coordinate with a Microsoft Entra tenant administrator. Creating the tenant-level monitored object requires elevated permissions as described in [Permissions required](#permissions-required).
 >
-> * The device must have access to the following HTTPS endpoints:
+> * The device must be able to reach these public HTTPS endpoints directly or through a proxy:
 >
 >    • `global.handler.control.monitor.azure.com`
 >
->    • `<virtual-machine-region-name>.handler.control.monitor.azure.com`<br>
->    Example: `westus.handler.control.azure.com`
+>    • `<region>.handler.control.monitor.azure.com`<br>
+>    Example: `westus.handler.control.monitor.azure.com`
 >
 >    • `<log-analytics-workspace-id>.ods.opinsights.azure.com`<br>
->    Example: `12345a01-b1cd-1234-e1f2-1234567g8h99.ods.opinsights.azure.com`
+>    Example: `00000000-0000-0000-0000-000000000000.ods.opinsights.azure.com`
 >
-> * If you use private links on the agent, you must also add the [data collection endpoints](../data-collection/data-collection-endpoint-overview.md#components-of-a-dce).
+>   DCEs and Azure Monitor Private Link aren't supported with the Windows client installer.
 >
-> * A DCR that you want to associate with the devices. If it doesn't exist already, [create a data collection rule](../vm/data-collection.md). *Don't associate the rule to any resources yet*.
+> * Create a [data collection rule](../vm/data-collection.md) that doesn't use a DCE. Don't associate the DCR with any resources yet.
 >
 > * Before you use any PowerShell cmdlet, ensure that the cmdlet-related PowerShell module is installed and imported.
 
@@ -123,15 +117,15 @@ Go to the next section to create a monitored object to associate with DCRs to st
 
 ## Create and associate a monitored object
 
-Next, create a monitored object, which represents the Microsoft Entra tenant within Azure Resource Manager. DCRs are then associated with the Azure Resource Manager entity. *Azure associates a monitored object to all Windows client machines in the same Microsoft Entra tenant*.
+Next, create a monitored object that represents the Microsoft Entra tenant in Azure Resource Manager, and then associate DCRs with it. Azure applies those DCRs to all eligible Windows client devices in the tenant.
 
-Currently, the scope of this association is *limited* to the Microsoft Entra tenant. Configuration that's applied to the Microsoft Entra tenant is applied to all devices that are part of the tenant and running the agent that installed via the client installer. Agents installed via the VM extension aren't in the scope and aren't affected.
+The association scope is the entire Microsoft Entra tenant. The configuration applies to every device in the tenant that runs an agent installed with the client installer. It doesn't apply to agents installed with the VM extension.
 
 The following image demonstrates how the monitored object association works:
 
 :::image type="content" source="media/azure-monitor-agent-windows-client/azure-monitor-agent-monitored-object.png" lightbox="media/azure-monitor-agent-windows-client/azure-monitor-agent-monitored-object.png" alt-text="Diagram that shows the monitored object purpose and association." border="false":::
 
-Then, continue in the next section to create and associate DCRs to a monitored object by using REST APIs or Azure PowerShell commands.
+Use Azure CLI, Azure PowerShell, or REST to create the monitored object and associate DCRs with it.
 
 > [!NOTE]
 > These operations are preview-only and aren't listed in the [Azure Monitor REST API index](../fundamentals/azure-monitor-rest-api-index.md). To list the API versions a resource type supports, run `az provider show --namespace <Namespace> --query "resourceTypes[?resourceType=='<ResourceType>'].apiVersions"`.
@@ -257,7 +251,7 @@ Content-Type: application/json
 
 {
   "properties": {
-    "roleDefinitionId": "/providers/Microsoft.Authorization/roleDefinitions/56be40e2-4db1-4ccf-93c3-7e44c597135b",
+    "roleDefinitionId": "<RoleDefinitionId>",
     "principalId": "<PrincipalId>"
   }
 }
@@ -265,8 +259,8 @@ Content-Type: application/json
 
 | Placeholder | In | Type | Description |
 |-------------|----|------|-------------|
-| roleAssignmentGuid | URI | string | Any valid globally unique identifier (GUID). Generate one with a [GUID generator](https://guidgenerator.com/). |
-| roleDefinitionId | body | string | Fixed value — the ID of the Monitored Objects Contributor built-in role. |
+| roleAssignmentGuid | URI | string | Any valid globally unique identifier (GUID). Generate one with `New-Guid` or `uuidgen`. |
+| roleDefinitionId | body | string | Full resource ID of the **Monitored Objects Contributor** built-in role. Retrieve it with `Get-AzRoleDefinition` or `az role definition list`, as shown in the preceding tabs. |
 | principalId | body | string | The object ID of the user or group to assign the role to. |
 
 After you complete this step, *reauthenticate* your session and *reacquire* your Azure Resource Manager bearer token.
@@ -967,9 +961,9 @@ Authorization: Bearer {accessToken}
 
 ## Verify successful setup
 
-In the Log Analytics workspace that you specified as a destination in the DCRs, check the **Heartbeat** table and other tables you configured in the rules.
+In the Log Analytics workspace configured as the DCR destination, check the **Heartbeat** table and the other tables configured in the rules.
 
-The **SourceComputerId**, **Computer**, and **ComputerIP** columns should all reflect the client device information respectively, and the **Category** column should say **Azure Monitor Agent**.
+Verify that **SourceComputerId**, **Computer**, and **ComputerIP** identify the client device and that **Category** is **Azure Monitor Agent**.
 
 :::image type="content" source="media/azure-monitor-agent-windows-client/azure-monitor-agent-heartbeat-logs.png" lightbox="media/azure-monitor-agent-windows-client/azure-monitor-agent-heartbeat-logs.png" alt-text="Screenshot that shows agent heartbeat logs in the Azure portal.":::
 
@@ -1001,19 +995,23 @@ If you have problems when you uninstall the agent, see [Troubleshoot](#troublesh
 
 ### Update the agent
 
-To update the version, install the new version you want to update to.
+To update the agent, install the newer MSI package over the existing installation.
 
 ## Troubleshoot
 
 ### View agent diagnostic logs
 
-1. Rerun the installation with logging turned on and specify the log file name `Msiexec /I AzureMonitorAgentClientSetup.msi /L*V <log file name>`.
+1. Rerun the installation with logging enabled and specify a log file:
 
-1. Runtime logs are collected automatically either at the default location *C:\Resources\Azure Monitor Agent\\* or at the file path specified during installation.
+   ```cmd
+   msiexec /i AzureMonitorAgentClientSetup.msi /L*V "<log-file-name>"
+   ```
 
-    If you can't locate the path, the exact location is indicated on the registry as `AMADataRootDirPath` on `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\AzureMonitorAgent`.
+1. Runtime logs are collected automatically at the default location, `C:\Resources\Azure Monitor Agent\`, or at the path specified during installation.
 
-1. The *ServiceLogs* folder contains log from the Azure Monitor Agent Windows service, which launches and manages Azure Monitor Agent processes.
+   If you can't locate the path, read the `AMADataRootDirPath` value under `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\AzureMonitorAgent`.
+
+1. The `ServiceLogs` folder contains logs from the Azure Monitor Agent Windows service, which launches and manages agent processes.
 
 1. `AzureMonitorAgent.MonitoringDataStore` contains data and logs from Azure Monitor Agent processes.
 
