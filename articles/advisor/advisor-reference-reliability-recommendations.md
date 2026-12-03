@@ -57,6 +57,8 @@ Azure Advisor helps you ensure and improve the continuity of your business-criti
 
 [!INCLUDE [high-availability-azure-deployment-environments.md](./includes/high-availability-azure-deployment-environments.md)]
 
+[!INCLUDE [high-availability-azure-documentdb.md](./includes/high-availability-azure-documentdb.md)]
+
 [!INCLUDE [highavailability-azure-health-data-services.md](./includes/highavailability-azure-health-data-services.md)]
 
 [!INCLUDE [highavailability-azure-hpc-cache.md](./includes/highavailability-azure-hpc-cache.md)]
