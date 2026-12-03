@@ -111,7 +111,7 @@ Azure Cosmos DB for PostgreSQL is retiring. Migrate to Azure Database for Postgr
 
 **Impact:** Medium
   
-  
+For more information, see [Azure updates](https://azure.microsoft.com/updates/?id=556085)  
 
 ResourceType: microsoft.dbforpostgresql/servergroupsv2  
 Recommendation ID: bbce2e96-97d6-406e-bb16-07fda2759879  

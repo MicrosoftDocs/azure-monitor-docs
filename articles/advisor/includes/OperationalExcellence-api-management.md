@@ -90,7 +90,7 @@ Validate JWT policy is being used with security keys that have insecure key size
 
 **Impact:** Medium
   
-  
+For more information, see [Azure API Management policy reference - validate-jwt](/azure/api-management/validate-jwt-policy)  
 
 ResourceType: microsoft.apimanagement/service  
 Recommendation ID: 580a50ee-8300-4678-9a16-a946c948778b  

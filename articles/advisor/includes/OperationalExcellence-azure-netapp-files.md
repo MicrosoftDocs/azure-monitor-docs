@@ -56,7 +56,7 @@ To avoid any issues with clients mounting NFSv4.2 and to comply with supportabil
 
 **Impact:** Medium
   
-  
+For more information, see [NFS FAQs for Azure NetApp Files](/azure/azure-netapp-files/faq-nfs#does-azure-netapp-files-officially-support-nfsv42)  
 
 ResourceType: microsoft.netapp/netappaccounts/capacitypools/volumes  
 Recommendation ID: 464a7366-ddae-4d74-9187-386bfc45e4f5  

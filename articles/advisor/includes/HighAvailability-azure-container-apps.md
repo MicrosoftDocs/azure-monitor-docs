@@ -94,7 +94,7 @@ To maximize high availability, deploy application replicas across multiple zones
 
 **Impact:** High
   
-  
+For more information, see [Reliability in Azure Container Apps](https://aka.ms/DRAppManagedEnvironments)  
 
 ResourceType: microsoft.app/managedenvironments  
 Recommendation ID: b7e00078-7703-4a0a-afac-1b403803ba62  

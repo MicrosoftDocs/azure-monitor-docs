@@ -339,7 +339,7 @@ PPAF is a new Azure Cosmos DB preview feature that boosts availability for singl
 
 **Impact:** Medium
   
-  
+For more information, see [Elevating Azure Cosmos DB resilience with per-partition automatic failover](https://aka.ms/cosmosdb-ppaf-blog)  
 
 ResourceType: microsoft.documentdb/databaseaccounts  
 Recommendation ID: 36b07167-9b19-4725-81bc-54e8e0510a0c  

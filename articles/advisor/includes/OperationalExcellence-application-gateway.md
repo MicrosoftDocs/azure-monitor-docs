@@ -176,7 +176,7 @@ WAF rule sets are constantly updated to guard against new attacks. Upgrading to 
 
 **Impact:** High
   
-  
+For more information, see [Front Door WAF DRS rule groups and rules](https://aka.ms/afdwafruleset)  
 
 ResourceType: microsoft.network/frontdoorwebapplicationfirewallpolicies  
 Recommendation ID: a1ad465b-8218-40d6-a6ce-4bfff566a6cd  
@@ -244,7 +244,7 @@ VNet with more than 5 peerings should be managed using Azure Virtual Network Man
 
 **Impact:** Medium
   
-  
+For more information, see [What is Azure Virtual Network Manager?](/azure/virtual-network-manager/overview)  
 
 ResourceType: microsoft.network/virtualnetworks  
 Recommendation ID: f8d4da72-3b27-4dd7-839c-bd69b9b95111  
