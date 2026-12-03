@@ -242,7 +242,7 @@ Based on your usage over the selected term and look-back period, we recommend re
   
 **Impact:** High
   
-  
+For more information, see [Azure reservation recommendations](https://aka.ms/rirecommendations)  
 
 ResourceType: microsoft.subscriptions/subscriptions  
 Recommendation ID: 06ad499a-0952-48d3-b061-ec81c9cabb8b  

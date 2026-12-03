@@ -107,7 +107,7 @@ This cluster is not using ephemeral OS disks which can provide lower read/write 
 
 **Impact:** Low
   
-  
+For more information, see [Ephemeral OS disks](/azure/virtual-machines/ephemeral-os-disks)  
 
 ResourceType: microsoft.containerservice/managedclusters  
 Recommendation ID: 79dd48e7-cd34-4f35-a8be-a7d483353c1c  

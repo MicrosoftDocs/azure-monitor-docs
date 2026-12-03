@@ -667,7 +667,7 @@ HC-series virtual machine sizes are retiring. To ensure continuity and improved 
 
 **Impact:** Medium
   
-  
+For more information, see [Azure updates](https://azure.microsoft.com/updates/?id=548543)  
 
 ResourceType: microsoft.compute/virtualmachines  
 Recommendation ID: c6199b8a-db76-4a4f-b45b-ef5e9d2be09c  

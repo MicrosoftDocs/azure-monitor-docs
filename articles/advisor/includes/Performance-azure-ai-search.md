@@ -22,7 +22,7 @@ Increase the search units. In the last 7 days, the platform observed throttling 
 
 **Impact:** Medium
   
-  
+For more information, see [Analyze performance in Azure AI Search](/azure/search/search-performance-analysis)  
 
 ResourceType: microsoft.search/searchservices  
 Recommendation ID: 3b1b26f2-bacb-437f-b481-f4dc3a0bbf9b  
