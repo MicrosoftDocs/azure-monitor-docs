@@ -40,7 +40,7 @@
     {
       "path_to_root": "quickstart-templates",
       "url": "https://github.com/Azure/azure-quickstart-templates",
-      "branch": "main",
+      "branch": "master",
       "branch_mapping": {}
     },
     {

@@ -71,25 +71,25 @@ Keep these points in mind while the feature is in preview:
 - Limited regional availability. You can onboard an Azure Monitor workspace only when the workspace is in `newzealandnorth`, `westeurope`, or `eastus2`.
 - Application Insights onboarding is supported only for the following regions:
 
-| Supported regions |  |  |
+|Supported regions A-G|Supported regions I-S|Supported regions S-W|
 |---|---|---|
-| australiacentral | australiasoutheast | austriaeast |
-| brazilsouth | brazilsoutheast | canadacentral |
-| canadaeast | centralindia | centralus |
-| chilecentral | eastasia | eastus |
-| eastus2 | francecentral | francesouth |
-| germanynorth | germanywestcentral | indonesiacentral |
-| israelcentral | japanwest | jioindiawest |
-| koreacentral | koreasouth | malaysiawest |
-| newzealandnorth | northcentralus | northeurope |
-| norwayeast | norwaywest | polandcentral |
-| southafricanorth | southafricawest | southcentralus |
-| southeastasia | southindia | spaincentral |
-| swedencentral | switzerlandnorth | switzerlandwest |
-| taiwannorth | taiwannorthwest | uaecentral |
-| uaenorth | uksouth | ukwest |
-| westcentralus | westeurope | westus |
-| westus2 | westus3 | |
+|australiacentral|indonesiacentral|southindia|
+|australiasoutheast|israelcentral|spaincentral|
+|austriaeast|japanwest|swedencentral|
+|brazilsouth|jioindiawest|switzerlandnorth|
+|brazilsoutheast|koreacentral|switzerlandwest|
+|canadacentral|koreasouth|taiwannorth|
+|canadaeast|malaysiawest|taiwannorthwest|
+|centralindia|newzealandnorth|uaecentral|
+|centralus|northcentralus|uaenorth|
+|chilecentral|northeurope|uksouth|
+|eastasia|norwayeast|ukwest|
+|eastus|norwaywest|westcentralus|
+|eastus2|polandcentral|westeurope|
+|francecentral|southafricanorth|westus|
+|francesouth|southafricawest|westus2|
+|germanynorth|southcentralus|westus3|
+|germanywestcentral|southeastasia||
 
 ## Next steps
 
