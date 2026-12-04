@@ -64,7 +64,7 @@ See sample values for metric alerts.
       "resourceGroupName": "test-RG",
       "resourceName": "test-storageAccount",
       "resourceType": "Microsoft.Storage/storageAccounts",
-      "resourceId": "/subscriptions/ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0/resourceGroups/test-RG/providers/Microsoft.Storage/storageAccounts/test-storageAccount",
+      "resourceId": "/subscriptions/aaaabbbb-0000-cccc-1111-dddd2222eeee/resourceGroups/test-RG/providers/Microsoft.Storage/storageAccounts/test-storageAccount",
       "portalLink": "https://portal.azure.com/#resource/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/test-RG/providers/Microsoft.Storage/storageAccounts/test-storageAccount"
     }
   }
@@ -117,7 +117,7 @@ See sample values for metric alerts.
             "resourceGroupName": "test-RG",
             "resourceName": "test-storageAccount",
             "resourceType": "Microsoft.Storage/storageAccounts",
-            "resourceId": "/subscriptions/ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0/resourceGroups/test-RG/providers/Microsoft.Storage/storageAccounts/test-storageAccount",
+            "resourceId": "/subscriptions/aaaabbbb-0000-cccc-1111-dddd2222eeee/resourceGroups/test-RG/providers/Microsoft.Storage/storageAccounts/test-storageAccount",
             "portalLink": "https://portal.azure.com/#resource/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/test-RG/providers/Microsoft.Storage/storageAccounts/test-storageAccount"
         }
     }
@@ -177,7 +177,7 @@ See sample values for log search alerts.
     ],
     "dataSources": [
       {
-        "resourceId": "/subscriptions/ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0/resourcegroups/test-RG/providers/microsoft.operationalinsights/workspaces/test-logAnalyticsWorkspace",
+        "resourceId": "/subscriptions/aaaabbbb-0000-cccc-1111-dddd2222eeee/resourcegroups/test-RG/providers/microsoft.operationalinsights/workspaces/test-logAnalyticsWorkspace",
         "region": "eastus",
         "tables": [
           "Heartbeat"
@@ -186,7 +186,7 @@ See sample values for log search alerts.
     ]
   },
   "WorkspaceId": "b1b1b1b1-cccc-dddd-eeee-f2f2f2f2f2f2",
-  "ResourceId": "/subscriptions/ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0/resourceGroups/test-RG/providers/Microsoft.OperationalInsights/workspaces/test-logAnalyticsWorkspace",
+  "ResourceId": "/subscriptions/aaaabbbb-0000-cccc-1111-dddd2222eeee/resourceGroups/test-RG/providers/Microsoft.OperationalInsights/workspaces/test-logAnalyticsWorkspace",
   "AlertType": "Metric measurement",
   "Dimensions": []
 }
@@ -242,7 +242,7 @@ See sample values for log search alerts.
         ],
         "dataSources": [
             {
-                "resourceId": "/subscriptions/ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0/resourcegroups/test-RG/providers/microsoft.operationalinsights/workspaces/test-logAnalyticsWorkspace",
+                "resourceId": "/subscriptions/aaaabbbb-0000-cccc-1111-dddd2222eeee/resourcegroups/test-RG/providers/microsoft.operationalinsights/workspaces/test-logAnalyticsWorkspace",
                 "region": "eastus",
                 "tables": [
                     "Heartbeat"
@@ -251,7 +251,7 @@ See sample values for log search alerts.
         ]
     },
     "WorkspaceId": "b1b1b1b1-cccc-dddd-eeee-f2f2f2f2f2f2",
-    "ResourceId": "/subscriptions/ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0/resourceGroups/test-RG/providers/Microsoft.OperationalInsights/workspaces/test-logAnalyticsWorkspace",
+    "ResourceId": "/subscriptions/aaaabbbb-0000-cccc-1111-dddd2222eeee/resourceGroups/test-RG/providers/Microsoft.OperationalInsights/workspaces/test-logAnalyticsWorkspace",
     "AlertType": "Number of results"
 }
 ```
@@ -292,7 +292,7 @@ See sample values for four activity log alerts.
                     "message": "Microsoft.Compute/virtualMachines/restart/action",
                     "hierarchy": "22222222-2222-2222-2222-222222222222/CnAIOrchestrationServicePublicCorpprod/33333333-3333-3333-3333-3333333303333/44444444-4444-4444-4444-444444444444/55555555-5555-5555-5555-555555555555/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e"
                 },
-                "resourceId": "/subscriptions/ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0/resourceGroups/test-RG/providers/Microsoft.Compute/virtualMachines/test-VM",
+                "resourceId": "/subscriptions/aaaabbbb-0000-cccc-1111-dddd2222eeee/resourceGroups/test-RG/providers/Microsoft.Compute/virtualMachines/test-VM",
                 "resourceGroupName": "test-RG",
                 "resourceProviderName": "Microsoft.Compute",
                 "status": "Succeeded",
@@ -390,7 +390,7 @@ See sample values for four activity log alerts.
                     "type": "Downtime",
                     "cause": "UserInitiated"
                 },
-                "resourceId": "/subscriptions/ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0/resourceGroups/test-RG/providers/Microsoft.Compute/virtualMachines/test-VM",
+                "resourceId": "/subscriptions/aaaabbbb-0000-cccc-1111-dddd2222eeee/resourceGroups/test-RG/providers/Microsoft.Compute/virtualMachines/test-VM",
                 "resourceGroupName": "test-RG",
                 "resourceProviderName": "Microsoft.Resourcehealth/healthevent/action",
                 "status": "Active",
