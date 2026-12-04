@@ -304,7 +304,7 @@ az deployment group create \
 
 # [Azure PowerShell](#tab/powershell)
 
-The following Azure PowerShell examples use the [`New-AzSubscriptionDeployment`](/powershell/module/az.resources/new-azsubscriptiondeployment) and [`New-AzResourceGroupDeployment`](/powershell/module/az.resources/new-azresourcegroupdeployment) cmdlets.
+The following Azure PowerShell examples use the [`New-AzSubscriptionDeployment`](/powershell/module/az.resources/new-azsubdeployment) and [`New-AzResourceGroupDeployment`](/powershell/module/az.resources/new-azresourcegroupdeployment) cmdlets.
 
 **Bicep**
 

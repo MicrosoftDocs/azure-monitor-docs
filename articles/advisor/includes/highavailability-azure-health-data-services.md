@@ -33,7 +33,7 @@ Recommendation ID: 61f4820a-997b-4690-a323-8c7df26271c8
 
 #### In your FHIR service, SMART on FHIR proxy feature is retiring.
   
-To maintain feature continuity, follow the instructions in [SMART on FHIR - Azure Health Data Services](https://learn.microsoft.com/azure/healthcare-apis/fhir/smart-on-fhir) to migrate to the replacement option by September 21, 2026. 
+To maintain feature continuity, follow the instructions in [SMART on FHIR - Azure Health Data Services](/azure/healthcare-apis/fhir/smart-on-fhir) to migrate to the replacement option by September 21, 2026. 
   
 **Potential benefits**: Avoid potential disruptions and use new capabilities.
 
