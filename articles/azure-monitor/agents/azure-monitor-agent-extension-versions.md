@@ -2,7 +2,7 @@
 title: Azure Monitor Agent extension versions
 description: Release notes and version history for the Azure Monitor Agent virtual machine extension, including Windows, Linux, and metrics updates.
 ms.topic: release-notes
-ms.date: 11/17/2026
+ms.date: 12/03/2026
 ms.custom: references_region
 ms.reviewer: shseth, nmangum
 ai-usage: ai-assisted
@@ -47,6 +47,7 @@ For most scenarios, [enable automatic extension updates](/azure/virtual-machines
 
 | Month | Windows | Linux | Metrics | Highlights |
 |---|---|---|---|---|
+| [December 2026](#december-2026) | 1.48.0 | — | 2.2026.1116.1949 | Security hardening, configuration handling and event-collection reliability fixes |
 | [November 2026](#november-2026) | 1.47.1 | 1.46.1 | 2.2026.1020.841 | Security updates, metrics configuration support, log-collection reliability and histogram fixes |
 | [October 2026](#october-2026) | 1.46.1 | — | 2.2026.921.1606 | Custom-log ingestion fix, Delos Cloud support, security updates |
 | [September 2026](#september-2026) | — | 1.45.0, 1.45.1 | 2.2026.807.1915, 2.2026.921.1606 | Guest-metric hotfix, log-data reliability fixes, protected-settings security fix |
@@ -66,6 +67,33 @@ For most scenarios, [enable automatic extension updates](/azure/virtual-machines
 | [January 2025](#january-2025) | 1.32.0 | 1.33.4 | — | Disk quota tuning |
 | [Older versions (Unsupported)](#older-versions-unsupported) |  
 
+
+## December 2026
+
+**Versions:** Windows 1.48.0
+
+### Windows 1.48.0 (Rollout start date: Dec 2, 2026)
+
+> [!IMPORTANT]
+> This release skips custom log file patterns that contain a line break in the data collection rule (DCR). Remove any line breaks from those patterns before upgrading.
+
+**Customer action:** Upgrade to Windows 1.48.0 when it becomes available in your region to receive these security updates and reliability fixes.
+
+#### Security
+
+- Updated the bundled OpenSSL package to 3.6.5.1 with Control Flow Guard enabled.
+- Strengthened validation of custom-log file patterns in data collection rules (DCRs).
+
+#### Improvements
+
+- Updated Metrics Extension to 2.2026.1116.1949.
+
+#### Fixes
+
+- Fixed an issue where OpenTelemetry collection could stop after another DCR associated with the machine was added, updated, or removed.
+- Fixed event loss when using client-side transformations.
+- Fixed Windows Event Log collection gaps during subscription recovery.
+- Updated the Windows installer to include components required for client-side transformations.
 
 ## November 2026
 
