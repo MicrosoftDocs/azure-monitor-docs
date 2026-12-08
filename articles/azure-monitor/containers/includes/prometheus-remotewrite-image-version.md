@@ -1,6 +1,6 @@
 ---
 ms.topic: include
-ms.date: 09/21/2026
+ms.date: 12/08/2026
 ---
 
-`mcr.microsoft.com/azuremonitor/containerinsights/ciprod/prometheus-remote-write/images:prom-remotewrite-20260921.1`
+`mcr.microsoft.com/azuremonitor/containerinsights/ciprod/prometheus-remote-write/images:prom-remotewrite-20261207.1`
