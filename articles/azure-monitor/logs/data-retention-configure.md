@@ -3,7 +3,7 @@ title: Manage Data Retention in a Log Analytics Workspace
 description: Configure retention settings for a table in a Log Analytics workspace in Azure Monitor.
 ms.topic: how-to
 ms.reviewer: adi.biran
-ms.date: 09/02/2026
+ms.date: 12/09/2026
 ai-usage: ai-assisted
 ms.custom: references_regions, cbo-v1.6
 
@@ -126,7 +126,9 @@ The following REST example uses the [`Workspaces - Update`](../fundamentals/azur
 
 It also ensures that data is immediately removed after 30 days and is nonrecoverable.
 
-```REST
+```
+
+REST
 PATCH https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}?api-version={apiVersion}
 Authorization: Bearer {accessToken}
 Content-Type: application/json
@@ -381,7 +383,9 @@ You can use either PUT or PATCH, with the following difference:
 * The **PUT** API sets `retentionInDays` and `totalRetentionInDays` to the default value if you don't set non-null values.
 * The **PATCH** API doesn't change the `retentionInDays` or `totalRetentionInDays` values if you don't specify values.
 
-```REST
+```
+
+REST
 PATCH https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/tables/{tableName}?api-version={apiVersion}
 Authorization: Bearer {accessToken}
 Content-Type: application/json
@@ -567,14 +571,18 @@ Get-AzOperationalInsightsTable @getAzOperationalInsightsTableParams
 
 The following REST example uses the [`Tables - Get`](../fundamentals/azure-monitor-rest-api-index.md#op-logs-tables) REST API operation. It retrieves a table's retention settings.
 
-```REST
+```
+
+REST
 GET https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/tables/{tableName}?api-version={apiVersion}
 Authorization: Bearer {accessToken}
 ```
 
 The following REST example uses the [`Tables - List By Workspace`](../fundamentals/azure-monitor-rest-api-index.md#op-logs-tables) REST API operation. It retrieves retention settings for all tables in the workspace.
 
-```REST
+```
+
+REST
 GET https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/tables?api-version={apiVersion}
 Authorization: Bearer {accessToken}
 ```
@@ -601,6 +609,7 @@ Tables related to Application Insights resources also keep data for 90 days at n
 * `AppAvailabilityResults`
 * `AppBrowserTimings`
 * `AppDependencies`
+* `AppGenAIContent`
 * `AppExceptions`
 * `AppEvents`
 * `AppMetrics`
