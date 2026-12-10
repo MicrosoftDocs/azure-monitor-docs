@@ -3,7 +3,7 @@ title: What is Azure Monitor pipeline?
 description: Learn what Azure Monitor pipeline is, when to use it, and the recommended setup sequence for edge and multicloud data collection.
 ai-usage: ai-assisted
 ms.topic: overview
-ms.date: 11/23/2026
+ms.date: 12/10/2026
 ms.custom: references_regions, devx-track-azurecli, doc-kit-assisted
 ---
 
@@ -16,7 +16,7 @@ Azure Monitor pipeline provides centralized governance and a single point of con
 
 The following diagram shows an example that sends Syslog and OTLP data to a Log Analytics workspace. OTel metrics use an Azure Monitor workspace as their destination.
 
-Azure Monitor pipeline runs on Arc-enabled Kubernetes. You can also deploy it on a Linux VM in Azure or an Arc-enabled Linux server (preview) without Kubernetes. For deployment guidance, supported configurations, and preview limitations, see [Configure Azure Monitor pipeline on Linux VMs](./pipeline-configure-vm.md).
+Azure Monitor pipeline runs on Arc-enabled Kubernetes. You can also deploy it on a Linux VM or Virtual Machine Scale Set (VMSS) in Azure, or an Arc-enabled Linux server (preview), without Kubernetes. For deployment guidance, supported configurations, and preview limitations, see [Configure Azure Monitor pipeline on Linux VMs](./pipeline-configure-vm.md), including [VMSS deployment differences](./pipeline-configure-vm.md#virtual-machine-scale-sets).
 
 Before you deploy, review:
 
@@ -76,7 +76,7 @@ A typical Kubernetes deployment is shown in the preceding image and includes the
 
 For DCR-based configuration on Arc-enabled Kubernetes (preview), each pipeline instance runs through a `microsoft.monitor.pipeline` Arc extension. Configure the instance with one pipeline settings DCR and one or more dataflow DCRs. The settings DCR describes the instance's runtime settings; the dataflow DCRs describe what to collect and where to send it. Associations deliver that configuration to the extension.
 
-This preview includes native OTel logs, metrics, and traces and is configured through [Azure CLI or ARM templates](./pipeline-configure-cli.md). The Azure portal uses a legacy configuration model and should be used only to manage an existing PipelineGroup deployment. For Linux VMs and Arc-enabled Linux servers, follow the separate [VM extension guidance](./pipeline-configure-vm.md).
+This preview includes native OTel logs, metrics, and traces and is configured through [Azure CLI or ARM templates](./pipeline-configure-cli.md). The Azure portal uses a legacy configuration model and should be used only to manage an existing PipelineGroup deployment. For Linux VMs, VMSS, and Arc-enabled Linux servers, follow the separate [VM extension guidance](./pipeline-configure-vm.md).
 
 | Component | Purpose |
 |:---|:---|
@@ -103,7 +103,7 @@ Azure Monitor pipeline runs off the monitored resources as centralized collectio
 
 | Aspect | Azure Monitor agent | Azure Monitor pipeline |
 |:---|:---|:---|
-| Deployment scope | On each monitored machine or Kubernetes cluster | Centrally on Arc-enabled Kubernetes, or on Linux VMs in Azure and Arc-enabled Linux servers (preview) |
+| Deployment scope | On each monitored machine or Kubernetes cluster | Centrally on Arc-enabled Kubernetes, or on Linux VMs and VMSS in Azure and Arc-enabled Linux servers (preview) |
 | Collection pattern | Collects locally from the monitored resource | Receives supported telemetry over the network from many producers |
 | Use when | You need data from inside each resource or per-resource collection and resilience | You need centralized governance, high-volume fan-in, processing, or persistent buffering |
 
