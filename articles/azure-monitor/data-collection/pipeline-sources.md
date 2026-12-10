@@ -3,7 +3,7 @@ title: Sources supported by Azure Monitor pipeline
 description: Review the Syslog, CEF, and OpenTelemetry sources supported by Azure Monitor pipeline, including protocols, destinations, and availability.
 ai-usage: ai-assisted
 ms.topic: reference
-ms.date: 12/01/2026
+ms.date: 12/10/2026
 ---
 
 # Sources supported by Azure Monitor pipeline
@@ -14,13 +14,13 @@ Azure Monitor pipeline receives telemetry over the network from many producers. 
 
 | Source | Protocol and format | Deployment platform | Azure Monitor destination | Status |
 |:---|:---|:---|:---|:---|
-| Syslog | RFC 3164 and RFC 5424 over TCP or UDP | Arc-enabled Kubernetes, Linux VM in Azure, or Arc-enabled Linux server | The `Syslog` table or a custom table in a Log Analytics workspace | Generally available |
-| Common Event Format (CEF) | CEF messages received through the Syslog input | Arc-enabled Kubernetes, Linux VM in Azure, or Arc-enabled Linux server | The `CommonSecurityLog` table in a Microsoft Sentinel-enabled Log Analytics workspace | Generally available |
-| OpenTelemetry logs | OTLP over gRPC | Arc-enabled Kubernetes, Linux VM in Azure, or Arc-enabled Linux server | The `OTelLogs` table or a custom table in a Log Analytics workspace | Preview |
-| OpenTelemetry metrics | OTLP over gRPC | Arc-enabled Kubernetes, Linux VM in Azure, or Arc-enabled Linux server | An Azure Monitor workspace | Preview |
-| OpenTelemetry traces | OTLP over gRPC | Arc-enabled Kubernetes, Linux VM in Azure, or Arc-enabled Linux server | The `OTelSpans`, `OTelEvents`, and `OTelResources` tables in a Log Analytics workspace | Preview |
+| Syslog | RFC 3164 and RFC 5424 over TCP or UDP | Arc-enabled Kubernetes, Linux VM or VMSS in Azure, or Arc-enabled Linux server | The `Syslog` table or a custom table in a Log Analytics workspace | Generally available |
+| Common Event Format (CEF) | CEF messages received through the Syslog input | Arc-enabled Kubernetes, Linux VM or VMSS in Azure, or Arc-enabled Linux server | The `CommonSecurityLog` table in a Microsoft Sentinel-enabled Log Analytics workspace | Generally available |
+| OpenTelemetry logs | OTLP over gRPC | Arc-enabled Kubernetes, Linux VM or VMSS in Azure, or Arc-enabled Linux server | The `OTelLogs` table or a custom table in a Log Analytics workspace | Preview |
+| OpenTelemetry metrics | OTLP over gRPC | Arc-enabled Kubernetes, Linux VM or VMSS in Azure, or Arc-enabled Linux server | An Azure Monitor workspace | Preview |
+| OpenTelemetry traces | OTLP over gRPC | Arc-enabled Kubernetes, Linux VM or VMSS in Azure, or Arc-enabled Linux server | The `OTelSpans`, `OTelEvents`, and `OTelResources` tables in a Log Analytics workspace | Preview |
 
-For supported deployment platforms and configuration methods, see [Support and availability](./pipeline-support.md).
+For supported deployment platforms and configuration methods, see [Support and availability](./pipeline-support.md). VM and Virtual Machine Scale Set (VMSS) hosting remains in preview regardless of the source's status.
 
 ## Configure Syslog and CEF
 
@@ -32,7 +32,7 @@ Use the DCR-based examples to:
 
 ## Configure OpenTelemetry
 
-Use one OTLP/gRPC listener to receive OTel logs, metrics, and traces. The dataflow DCR routes each signal to its Azure Monitor destination. See [Collect OTel on Arc-enabled Kubernetes](./pipeline-configure-cli.md#collect-otel-logs-metrics-and-traces) or [Add OpenTelemetry collection on Linux VMs and Arc-enabled Linux servers](./pipeline-configure-vm.md#add-opentelemetry-collection).
+Use one OTLP/gRPC listener to receive OTel logs, metrics, and traces. The dataflow DCR routes each signal to its Azure Monitor destination. See [Collect OTel on Arc-enabled Kubernetes](./pipeline-configure-cli.md#collect-otel-logs-metrics-and-traces) or [Add OpenTelemetry collection on Linux VMs, VMSS, and Arc-enabled Linux servers](./pipeline-configure-vm.md#add-opentelemetry-collection).
 
 You can also:
 

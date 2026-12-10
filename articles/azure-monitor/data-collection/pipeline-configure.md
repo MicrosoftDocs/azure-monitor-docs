@@ -3,7 +3,7 @@ title: Plan and deploy Azure Monitor pipeline
 description: Choose a supported Azure Monitor pipeline deployment platform and configure new deployments with data collection rules.
 ai-usage: ai-assisted
 ms.topic: how-to
-ms.date: 11/23/2026
+ms.date: 12/10/2026
 ms.custom: references_regions, devx-track-azurecli
 ---
 
@@ -13,7 +13,7 @@ Use data collection rule (DCR)-based configuration for all new [Azure Monitor pi
 
 During preview, use Azure CLI or ARM templates to deploy and manage this configuration, including native OpenTelemetry (OTel) logs, metrics, and traces. The Azure portal uses the legacy PipelineGroup model and should be used only to manage an existing deployment.
 
-For Linux VMs in Azure and Arc-enabled Linux servers, see [Configure Azure Monitor pipeline on Linux VMs (preview)](./pipeline-configure-vm.md). Those deployments use a VM extension and different DCR association scopes.
+For Linux VMs and Virtual Machine Scale Sets (VMSS) in Azure and Arc-enabled Linux servers, see [Configure Azure Monitor pipeline on Linux VMs (preview)](./pipeline-configure-vm.md). Those deployments use a VM extension and different DCR association scopes. For scale sets, follow the [VMSS deployment differences](./pipeline-configure-vm.md#virtual-machine-scale-sets).
 
 For an explanation of how endpoints, TLS configurations, streams, destinations, and associations fit together, see [Understand the configuration model](./pipeline-configure-cli.md#understand-the-configuration-model).
 
@@ -42,7 +42,7 @@ Select the approach that fits your needs:
 | Configuration | Method | Guidance |
 | --- | --- | --- |
 | DCR-based configuration on Arc-enabled Kubernetes (preview) | Azure CLI or ARM templates | Recommended for all new Kubernetes deployments. See [DCR-based deployment](./pipeline-configure-cli.md). |
-| Linux VMs and Arc-enabled Linux servers (preview) | VM or Arc-enabled server extension | See the [Linux VM guide](./pipeline-configure-vm.md). |
+| Linux VMs, VMSS, and Arc-enabled Linux servers (preview) | VM or Arc-enabled server extension | See the [Linux VM guide](./pipeline-configure-vm.md). |
 | Legacy configuration on Arc-enabled Kubernetes | Azure portal or existing CLI and ARM template procedures | Existing deployments only. See [Manage existing deployments](./pipeline-configure-legacy.md). |
 
 ## Set up the pipeline

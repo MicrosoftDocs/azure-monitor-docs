@@ -3,7 +3,7 @@ title: Azure Monitor pipeline support and availability
 description: Review supported deployment platforms, configuration methods, Kubernetes distributions, and regions for Azure Monitor pipeline.
 ai-usage: ai-assisted
 ms.topic: reference
-ms.date: 11/23/2026
+ms.date: 12/10/2026
 ms.custom: references_regions
 ---
 
@@ -19,10 +19,9 @@ Support status applies independently to the deployment platform, configuration m
 |:---|:---|:---|:---|
 | Azure Arc-enabled Kubernetes | DCR-based configuration with the `microsoft.monitor.pipeline` extension | Preview; recommended for all new Kubernetes deployments | [Configure with DCRs](./pipeline-configure-cli.md). |
 | Linux VM in Azure | DCR-based configuration with the Azure Monitor pipeline VM extension | Preview | [Configure on a Linux VM](./pipeline-configure-vm.md). |
+| Linux Virtual Machine Scale Sets (VMSS) in Azure | DCR-based configuration with the Azure Monitor pipeline VM extension | Preview | [VMSS deployment differences and limitations](./pipeline-configure-vm.md#virtual-machine-scale-sets). |
 | Azure Arc-enabled Linux server | DCR-based configuration with the Azure Monitor pipeline extension | Preview | [Configure on an Arc-enabled Linux server](./pipeline-configure-vm.md#arc-enabled-linux-servers). |
 | Azure Arc-enabled Kubernetes | PipelineGroup configuration with the `microsoft.monitor.pipelinecontroller` extension | Legacy; existing deployments only | [Manage an existing deployment](./pipeline-configure-legacy.md). |
-
-Virtual Machine Scale Sets aren't currently supported for the Linux VM deployment.
 
 ## Supported Kubernetes distributions
 
@@ -40,7 +39,7 @@ These entries are the officially supported configurations. Other Kubernetes dist
 | Scenario | Method | Recommendation |
 |:---|:---|:---|
 | New deployment on Arc-enabled Kubernetes | Azure CLI or ARM templates with DCR-based configuration | Use for all new deployments. |
-| New deployment on a Linux VM or Arc-enabled Linux server | Azure CLI and Bicep with DCR-based configuration | Use the VM extension preview guidance. |
+| New deployment on a Linux VM, VMSS, or Arc-enabled Linux server | Azure CLI and Bicep with DCR-based configuration | Use the VM extension preview guidance, including the [VMSS deployment differences](./pipeline-configure-vm.md#virtual-machine-scale-sets). |
 | Existing PipelineGroup deployment | Azure portal or existing CLI and ARM template procedures | Use only to manage an existing deployment. Don't create a new PipelineGroup deployment. |
 
 The Azure portal currently creates a legacy PipelineGroup deployment. It doesn't configure the DCR-based model.

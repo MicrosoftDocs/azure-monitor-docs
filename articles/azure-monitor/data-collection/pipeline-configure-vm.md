@@ -1,24 +1,24 @@
 ---
 title: Configure Azure Monitor pipeline on Linux VMs (preview)
-description: Learn how to configure Azure Monitor pipeline on Linux VMs in Azure and Arc-enabled Linux servers to collect Syslog, CEF, and OpenTelemetry data.
+description: Learn how to configure Azure Monitor pipeline on Linux VMs, Virtual Machine Scale Sets, and Arc-enabled Linux servers to collect Syslog, CEF, and OpenTelemetry data.
 ms.topic: how-to
-ms.date: 12/01/2026
+ms.date: 12/10/2026
 ms.custom: devx-track-azurecli, devx-track-bicep
 ai-usage: ai-generated
 ---
 
 # Configure Azure Monitor pipeline on Linux VMs (preview)
 
-Run [Azure Monitor pipeline](pipeline-overview.md) on a Linux virtual machine (VM) in Azure or an Azure Arc-enabled Linux server to receive Syslog, Common Event Format (CEF), and OpenTelemetry (OTel) logs, metrics, and traces from network devices, applications, and other senders without deploying Kubernetes. The Azure Monitor pipeline VM extension runs the pipeline, and data collection rules (DCRs) define its listeners, processing, and destinations.
+Run [Azure Monitor pipeline](pipeline-overview.md) on a Linux virtual machine (VM) or Virtual Machine Scale Set (VMSS) in Azure, or an Azure Arc-enabled Linux server, to receive Syslog, Common Event Format (CEF), and OpenTelemetry (OTel) logs, metrics, and traces from network devices, applications, and other senders without deploying Kubernetes. The Azure Monitor pipeline VM extension runs the pipeline, and data collection rules (DCRs) define its listeners, processing, and destinations.
 
-These instructions apply to Azure Monitor pipeline VM extension version 0.2 or later. The Bicep walkthrough uses an existing Azure VM and Log Analytics workspace. For Arc deployment differences, see [Arc-enabled Linux servers](#arc-enabled-linux-servers).
+These instructions apply to Azure Monitor pipeline VM extension version 0.2 or later. The Bicep walkthrough uses an existing single Azure VM and Log Analytics workspace. For deployment differences, see [Virtual Machine Scale Sets](#virtual-machine-scale-sets) or [Arc-enabled Linux servers](#arc-enabled-linux-servers).
 
 > [!IMPORTANT]
-> Azure Monitor pipeline on Linux VMs in Azure and Arc-enabled Linux servers is in preview. Use a non-production environment and synthetic or approved test data. Don't depend on this preview for production monitoring, security, compliance, or business operations.
+> Azure Monitor pipeline on Linux VMs and VMSS in Azure and Arc-enabled Linux servers is in preview. Use a non-production environment and synthetic or approved test data. Don't depend on this preview for production monitoring, security, compliance, or business operations.
 >
 > For legal terms that apply to Azure features in preview, see [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/).
 
-This article doesn't cover Virtual Machine Scale Sets or migration from an existing pipeline deployment. For Kubernetes deployment, see [Configure Azure Monitor pipeline](pipeline-configure.md).
+This article doesn't cover migration from an existing pipeline deployment. For Kubernetes deployment, see [Configure Azure Monitor pipeline](pipeline-configure.md).
 
 Azure Monitor pipeline acts as a centralized network receiver. It isn't a replacement for [Azure Monitor Agent](../agents/azure-monitor-agent-overview.md) when you need to collect guest operating system events, performance counters, or files from each monitored machine.
 
@@ -337,6 +337,24 @@ az deployment group create \
 
 Allow several minutes for identity permissions and DCR associations to propagate. Then verify data collection before you configure remote senders.
 
+## Virtual Machine Scale Sets
+
+Azure Monitor pipeline supports Linux VMSS deployments in preview. The following deployment differences use [Uniform orchestration](/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes#scale-sets-with-uniform-orchestration). Flexible orchestration uses a different VM resource and identity model and isn't covered by this procedure.
+
+Use the same [Linux requirements](#prerequisites), receiver configuration, and DCRs as the single-VM deployment, with these changes:
+
+1. Enable the scale set's system-assigned managed identity. In the Bicep template, change the existing `vm` resource type to `Microsoft.Compute/virtualMachineScaleSets@2024-07-01` and use the scale set's name for `vmName`.
+1. Change the `pipelineExtension` resource type to `Microsoft.Compute/virtualMachineScaleSets/extensions@2024-07-01`, retaining `parent: vm`, the publisher, extension type, and settings. Remove its `location` property and the unused `vmLocation` parameter from the template and deployment commands. This action installs the extension through the scale set model rather than configuring individual instances manually.
+1. Keep both DCR associations scoped to `vm`, which now references the scale set. Retain the `pipelineSettings-` prefix on the settings association name. Grant the scale set's system-assigned identity **Monitoring Metrics Publisher** on each data source DCR.
+1. Apply model changes to existing instances according to the scale set's [upgrade policy](/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-upgrade-policy). Ensure that every instance, including newly added instances, has the required certificates, listener settings, and any persistent-storage mounts. Use VMSS management commands instead of the single-VM `az vm` commands in this article.
+1. Verify extension status and end-to-end ingestion on each instance, then test through the load balancer. Scale-set provisioning success alone doesn't establish that every instance is receiving and exporting telemetry.
+
+For VMSS deployments, we recommend a load balancer of your choice that supports the receiver protocols you use. [Azure Load Balancer](/azure/load-balancer/load-balancer-overview) is one option for TCP and UDP traffic. Configure clients to use its frontend address, and configure backend membership, listener ports, health probes, and network access rules. The template in this article doesn't create a load balancer.
+
+Configure [secure remote access](#connect-remote-senders-securely) on every instance; the example's loopback listeners aren't reachable through a load balancer. For TLS pass-through, each receiver certificate must be valid for the DNS name used by clients. Review the [flow-distribution and health-probe limitations](#change-configuration-and-plan-capacity) before sizing the deployment.
+
+Before planned scale-in or instance replacement, stop routing new traffic to the affected instance and allow existing connections and buffered telemetry to drain. Don't assume that VMSS automatically drains pipeline buffers or transfers them to another instance. Removing or reimaging an instance can lose locally buffered data.
+
 ## Arc-enabled Linux servers
 
 Azure Monitor pipeline also supports Linux servers connected to Azure Arc, including VMs on-premises or in other clouds. Use the same DCR configuration model, with these deployment differences:
@@ -547,7 +565,7 @@ Extend the existing VM configuration rather than deploying the Kubernetes OTel t
 
    Route logs and traces to `destinations.logAnalytics` and metrics to `destinations.monitoringAccounts`. If you need log fan-out to a second workspace, use a separate data source DCR, as in the shared example.
 
-1. Retain the VM-scoped associations and the host's **Monitoring Metrics Publisher** role assignment. Associate any additional data source DCR with the same VM or Arc machine and grant the host's identity that role on it. Don't copy the Kubernetes association scopes or `scopeToResourceId` from the shared template.
+1. Retain the VM-scoped associations and the host's **Monitoring Metrics Publisher** role assignment. Associate any additional data source DCR with the same VM or Arc machine and grant the host's identity that role on it. For Uniform VMSS, use the scale-set scope and identity described in [Virtual Machine Scale Sets](#virtual-machine-scale-sets). Don't copy the Kubernetes association scopes or `scopeToResourceId` from the shared template.
 
 1. For remote senders, use the [file-based TLS configuration](#connect-remote-senders-securely) on the host. Change the OTLP endpoint to `0.0.0.0:4317`, select the configured TLS entry, and permit TCP 4317 only from approved sender IP address ranges. Configure the OTel client to use OTLP/gRPC and trust the server certificate; for mTLS, also supply a trusted client certificate and key. Kubernetes Secrets, cert-manager, and Kubernetes gateways aren't used for this VM listener.
 
@@ -569,7 +587,7 @@ Use the extension's error message or the observed symptom to choose the next che
 
 | Error or symptom | Resolution |
 | :--- | :--- |
-| `Waiting for a Data Collection Rule to be associated` | Associate both the settings DCR and data source DCR with the Azure VM or Arc machine. Check both association IDs, and allow several minutes for propagation. |
+| `Waiting for a Data Collection Rule to be associated` | Associate both the settings DCR and data source DCR with the Azure VM, Uniform VMSS, or Arc machine. Check both association IDs, and allow several minutes for propagation. |
 | `DCR agent service failed to start` or `DCR agent is not running` | Inspect the `azuremonitor-dcr` service journal for the reported startup or configuration error. Verify the runtime requirements and correct any DCR configuration errors reported in the log. |
 | `Pipeline engine service failed to start` or `Pipeline not ready` | Inspect the `azuremonitor-pipeline` service journal. Check the supported OS and runtime requirements, endpoint configuration, and TLS file paths and read permissions for `azmonpipeline`. |
 | `Could not retrieve IMDS metadata`, or similar IMDS read or parse errors. | For Azure VMs, check [IMDS](/azure/virtual-machines/instance-metadata-service?tabs=linux) at `169.254.169.254`. For Arc-enabled servers, check the [Arc identity endpoint](/azure/azure-arc/servers/managed-identity-authentication) at `localhost:40342` and `himds` group access for `azmonpipeline`. Local metadata requests must bypass web proxies. |
