@@ -941,6 +941,8 @@ items:
       href: containers/opentelemetry-ingest-agent.md
     - name: Connect metrics to traces with Exemplars
       href: containers/opentelemetry-exemplars.md
+    - name: Ingest OTLP using ingestion ID (Preview)
+      href: data-collection/otel-ingestion-with-id.md
   - name: Azure Monitor Agent
     items:
     - name: Overview
