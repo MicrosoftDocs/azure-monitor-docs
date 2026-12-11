@@ -2,7 +2,7 @@
 title: Monitor AI Agents with Application Insights
 description: Learn how to monitor AI agents across multiple sources with Application Insights for performance tracking and troubleshooting.
 ms.topic: overview
-ms.date: 11/16/2026
+ms.date: 12/11/2026
 ai-usage: ai-assisted
 ---
 
@@ -26,7 +26,7 @@ Before you can use the **Agents** details view, [implement AI agent data collect
 After telemetry flows to Application Insights:
 
 1. In the Azure portal, go to your **Application Insights** resource.
-1. In the navigation menu, select **Agents (Preview)**.
+1. In the navigation menu, expand **Investigate**, and then select **Agents**.
 
     :::image type="content" source="media/agents-view/agent-details-goto.png" lightbox="media/agents-view/agent-details-goto.png" alt-text="Screenshot of the Application Insights navigation menu with Agents (Preview) selected to open the Agent details view.":::
 
@@ -64,7 +64,7 @@ The end-to-end transaction details view now offers a **simple view**. This view 
 Simple view helps you quickly find the relevant telemetry and transition to Foundry or other tools to make the necessary changes.
 
 > [!NOTE]
-> To return to the traditional view, select **Leave simple view** in the top action bar.
+> To return to the traditional view, select **Return to classic view** in the top action bar.
 
 :::image type="content" source="media/agents-view/agent-details-search-details.png" lightbox="media/agents-view/agent-details-search-details.png" alt-text="Screenshot of the end-to-end transaction details view showing AI agent steps in simple view.":::
 
@@ -80,7 +80,7 @@ Use the token consumption charts to understand usage across models and agents an
    * **Token consumption by model**: Compare token usage across models over time.
    * **Input vs output tokens**: Identify whether input or generated output accounts for most token usage.
    * **Tokens per agent invocation**: Compare average token usage per invocation across agents and spot changes over time.
-   * **Cached vs uncached input tokens**: Review input token caching, including the **Cache ratio** and **Repeat input avoided** metrics.
+   * **Cached vs uncached input tokens**: Review input token caching, including the **Cache ratio** and **Repeated input avoided** metrics.
 
 1. Select **View traces** on a chart to investigate the underlying agent runs. Open an individual trace to inspect the model calls and prompts that contribute to token usage.
 
