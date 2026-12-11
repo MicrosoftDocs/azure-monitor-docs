@@ -164,7 +164,7 @@
         "articles/azure-monitor/reference/queries/**/*": "corrinnems",
         "articles/azure-monitor/reference/supported-logs/**/*": "corrinnems",
         "articles/azure-monitor/reference/tables/**/*": "corrinnems",
-        "articles/azure-monitor/metrics/**/*": "corrinnems",
+        "articles/azure-monitor/metrics/**/*": "alyssaschimm",
         "articles/azure-monitor/optimization-insights/**/*": "corrinnems",
         "articles/azure-monitor/profiler/**/*": "corrinnems",
         "articles/azure-monitor/snapshot-debugger/**/*": "corrinnems",
